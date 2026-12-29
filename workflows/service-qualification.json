@@ -1,0 +1,70 @@
+{
+  "name": "sogoFlow - Service Qualification Demo",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "ff93db53-6e67-4ac9-bd8a-879c42062564",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Fictional fixtures only. No database or credentials.\nreturn [\n  {\n    \"json\": {\n      \"installationOrigin\": \"OWN\",\n      \"recordVerification\": \"VERIFIED\",\n      \"warrantyStatus\": \"ACTIVE\",\n      \"requestComplete\": true\n    }\n  },\n  {\n    \"json\": {\n      \"installationOrigin\": \"OWN\",\n      \"recordVerification\": \"VERIFIED\",\n      \"warrantyStatus\": \"EXPIRED\",\n      \"requestComplete\": true\n    }\n  },\n  {\n    \"json\": {\n      \"installationOrigin\": \"OWN\",\n      \"recordVerification\": \"VERIFIED\",\n      \"warrantyStatus\": \"UNKNOWN\",\n      \"requestComplete\": true\n    }\n  },\n  {\n    \"json\": {\n      \"installationOrigin\": \"OWN\",\n      \"recordVerification\": \"VERIFIED\",\n      \"warrantyStatus\": \"ACTIVE\",\n      \"requestComplete\": false\n    }\n  },\n  {\n    \"json\": {\n      \"installationOrigin\": \"EXTERNAL\",\n      \"recordVerification\": \"VERIFIED\",\n      \"warrantyStatus\": \"ACTIVE\",\n      \"requestComplete\": true\n    }\n  },\n  {\n    \"json\": {\n      \"installationOrigin\": \"EXTERNAL\",\n      \"recordVerification\": \"VERIFIED\",\n      \"warrantyStatus\": \"EXPIRED\",\n      \"requestComplete\": true\n    }\n  },\n  {\n    \"json\": {\n      \"installationOrigin\": \"EXTERNAL\",\n      \"recordVerification\": \"VERIFIED\",\n      \"warrantyStatus\": \"UNKNOWN\",\n      \"requestComplete\": true\n    }\n  },\n  {\n    \"json\": {\n      \"installationOrigin\": \"OWN\",\n      \"recordVerification\": \"READ_ERROR\",\n      \"warrantyStatus\": \"ACTIVE\",\n      \"requestComplete\": true\n    }\n  },\n  {\n    \"json\": {\n      \"installationOrigin\": \"OWN\",\n      \"recordVerification\": \"CONFLICT\",\n      \"warrantyStatus\": \"ACTIVE\",\n      \"requestComplete\": true\n    }\n  },\n  {\n    \"json\": {\n      \"installationOrigin\": \"OWN\",\n      \"recordVerification\": \"NOT_FOUND\",\n      \"warrantyStatus\": \"ACTIVE\",\n      \"requestComplete\": true\n    }\n  },\n  {\n    \"json\": {\n      \"installationOrigin\": \"EXTERNAL\",\n      \"recordVerification\": \"NOT_FOUND\",\n      \"warrantyStatus\": \"ACTIVE\",\n      \"requestComplete\": true\n    }\n  },\n  {\n    \"json\": {\n      \"installationOrigin\": \"UNKNOWN\",\n      \"recordVerification\": \"VERIFIED\",\n      \"warrantyStatus\": \"ACTIVE\",\n      \"requestComplete\": true\n    }\n  },\n  {\n    \"json\": {\n      \"installationOrigin\": \"OWN\",\n      \"recordVerification\": \"VERIFIED\",\n      \"warrantyStatus\": \"ACTIVE\",\n      \"requestComplete\": \"true\"\n    }\n  },\n  {\n    \"json\": {\n      \"installationOrigin\": \"OWN\",\n      \"recordVerification\": \"VERIFIED\",\n      \"warrantyStatus\": \"OTHER\",\n      \"requestComplete\": true\n    }\n  }\n];"
+      },
+      "id": "f252dd95-f1c6-4262-9c9a-191e08dbac8b",
+      "name": "Synthetic Installation Records",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "function evaluateEligibility(input) {\n  const {\n    installationOrigin,\n    recordVerification,\n    warrantyStatus,\n    requestComplete,\n  } = input ?? {};\n\n  if (recordVerification === 'READ_ERROR') {\n    return { decision: 'WYMAGA_UWAGI', reason: 'RECORD_READ_ERROR' };\n  }\n\n  if (recordVerification === 'CONFLICT') {\n    return { decision: 'WYMAGA_WERYFIKACJI', reason: 'RECORD_CONFLICT' };\n  }\n\n  if (recordVerification === 'INVALID') {\n    return { decision: 'WYMAGA_UWAGI', reason: 'INVALID_INPUT' };\n  }\n\n  if (!['OWN', 'EXTERNAL'].includes(installationOrigin)) {\n    return { decision: 'WYMAGA_WERYFIKACJI', reason: 'INSTALLATION_ORIGIN_UNKNOWN' };\n  }\n\n  if (recordVerification === 'NOT_FOUND') {\n    const reason = installationOrigin === 'OWN'\n      ? 'OWN_INSTALLATION_DECLARED_NO_RECORD'\n      : 'EXTERNAL_INSTALLATION_UNVERIFIED';\n    return { decision: 'WYMAGA_WERYFIKACJI', reason };\n  }\n\n  if (\n    recordVerification !== 'VERIFIED' ||\n    !['ACTIVE', 'EXPIRED', 'UNKNOWN'].includes(warrantyStatus) ||\n    typeof requestComplete !== 'boolean'\n  ) {\n    return { decision: 'WYMAGA_UWAGI', reason: 'INVALID_INPUT' };\n  }\n\n  if (installationOrigin === 'EXTERNAL') {\n    switch (warrantyStatus) {\n      case 'ACTIVE':\n        return { decision: 'ODRZUCONY', reason: 'EXTERNAL_INSTALLATION_WARRANTY_ACTIVE' };\n      case 'EXPIRED':\n        return { decision: 'WYMAGA_DECYZJI', reason: 'EXTERNAL_INSTALLATION_WARRANTY_EXPIRED' };\n      case 'UNKNOWN':\n        return { decision: 'WYMAGA_WERYFIKACJI', reason: 'EXTERNAL_INSTALLATION_WARRANTY_UNKNOWN' };\n    }\n  }\n\n  if (warrantyStatus === 'UNKNOWN') {\n    return { decision: 'WYMAGA_WERYFIKACJI', reason: 'OWN_INSTALLATION_WARRANTY_UNKNOWN' };\n  }\n\n  if (!requestComplete) {\n    return { decision: 'WYMAGA_UWAGI', reason: 'INCOMPLETE_SERVICE_REQUEST' };\n  }\n\n  return {\n    decision: 'DO_ZAPLANOWANIA',\n    reason: 'OWN_INSTALLATION_VERIFIED_REQUEST_COMPLETE',\n  };\n}\n\nreturn $input.all().map((item, index) => ({\n  json: evaluateEligibility(item.json),\n  pairedItem: { item: index },\n}));"
+      },
+      "id": "39c88960-4cda-4717-8053-7855d43ee98e",
+      "name": "Evaluate Eligibility",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic Installation Records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic Installation Records": {
+      "main": [
+        [
+          {
+            "node": "Evaluate Eligibility",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

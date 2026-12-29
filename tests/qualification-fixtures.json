@@ -1,0 +1,184 @@
+[
+  {
+    "label": "Verified own installation",
+    "input": {
+      "installationOrigin": "OWN",
+      "recordVerification": "VERIFIED",
+      "warrantyStatus": "ACTIVE",
+      "requestComplete": true
+    },
+    "expected": {
+      "decision": "DO_ZAPLANOWANIA",
+      "reason": "OWN_INSTALLATION_VERIFIED_REQUEST_COMPLETE"
+    }
+  },
+  {
+    "label": "Expired own warranty",
+    "input": {
+      "installationOrigin": "OWN",
+      "recordVerification": "VERIFIED",
+      "warrantyStatus": "EXPIRED",
+      "requestComplete": true
+    },
+    "expected": {
+      "decision": "DO_ZAPLANOWANIA",
+      "reason": "OWN_INSTALLATION_VERIFIED_REQUEST_COMPLETE"
+    }
+  },
+  {
+    "label": "Unknown own warranty",
+    "input": {
+      "installationOrigin": "OWN",
+      "recordVerification": "VERIFIED",
+      "warrantyStatus": "UNKNOWN",
+      "requestComplete": true
+    },
+    "expected": {
+      "decision": "WYMAGA_WERYFIKACJI",
+      "reason": "OWN_INSTALLATION_WARRANTY_UNKNOWN"
+    }
+  },
+  {
+    "label": "Incomplete request",
+    "input": {
+      "installationOrigin": "OWN",
+      "recordVerification": "VERIFIED",
+      "warrantyStatus": "ACTIVE",
+      "requestComplete": false
+    },
+    "expected": {
+      "decision": "WYMAGA_UWAGI",
+      "reason": "INCOMPLETE_SERVICE_REQUEST"
+    }
+  },
+  {
+    "label": "External active warranty",
+    "input": {
+      "installationOrigin": "EXTERNAL",
+      "recordVerification": "VERIFIED",
+      "warrantyStatus": "ACTIVE",
+      "requestComplete": true
+    },
+    "expected": {
+      "decision": "ODRZUCONY",
+      "reason": "EXTERNAL_INSTALLATION_WARRANTY_ACTIVE"
+    }
+  },
+  {
+    "label": "External expired warranty",
+    "input": {
+      "installationOrigin": "EXTERNAL",
+      "recordVerification": "VERIFIED",
+      "warrantyStatus": "EXPIRED",
+      "requestComplete": true
+    },
+    "expected": {
+      "decision": "WYMAGA_DECYZJI",
+      "reason": "EXTERNAL_INSTALLATION_WARRANTY_EXPIRED"
+    }
+  },
+  {
+    "label": "External unknown warranty",
+    "input": {
+      "installationOrigin": "EXTERNAL",
+      "recordVerification": "VERIFIED",
+      "warrantyStatus": "UNKNOWN",
+      "requestComplete": true
+    },
+    "expected": {
+      "decision": "WYMAGA_WERYFIKACJI",
+      "reason": "EXTERNAL_INSTALLATION_WARRANTY_UNKNOWN"
+    }
+  },
+  {
+    "label": "Read error",
+    "input": {
+      "installationOrigin": "OWN",
+      "recordVerification": "READ_ERROR",
+      "warrantyStatus": "ACTIVE",
+      "requestComplete": true
+    },
+    "expected": {
+      "decision": "WYMAGA_UWAGI",
+      "reason": "RECORD_READ_ERROR"
+    }
+  },
+  {
+    "label": "Record conflict",
+    "input": {
+      "installationOrigin": "OWN",
+      "recordVerification": "CONFLICT",
+      "warrantyStatus": "ACTIVE",
+      "requestComplete": true
+    },
+    "expected": {
+      "decision": "WYMAGA_WERYFIKACJI",
+      "reason": "RECORD_CONFLICT"
+    }
+  },
+  {
+    "label": "Missing own record",
+    "input": {
+      "installationOrigin": "OWN",
+      "recordVerification": "NOT_FOUND",
+      "warrantyStatus": "ACTIVE",
+      "requestComplete": true
+    },
+    "expected": {
+      "decision": "WYMAGA_WERYFIKACJI",
+      "reason": "OWN_INSTALLATION_DECLARED_NO_RECORD"
+    }
+  },
+  {
+    "label": "Missing external record",
+    "input": {
+      "installationOrigin": "EXTERNAL",
+      "recordVerification": "NOT_FOUND",
+      "warrantyStatus": "ACTIVE",
+      "requestComplete": true
+    },
+    "expected": {
+      "decision": "WYMAGA_WERYFIKACJI",
+      "reason": "EXTERNAL_INSTALLATION_UNVERIFIED"
+    }
+  },
+  {
+    "label": "Unrecognized origin",
+    "input": {
+      "installationOrigin": "UNKNOWN",
+      "recordVerification": "VERIFIED",
+      "warrantyStatus": "ACTIVE",
+      "requestComplete": true
+    },
+    "expected": {
+      "decision": "WYMAGA_WERYFIKACJI",
+      "reason": "INSTALLATION_ORIGIN_UNKNOWN"
+    }
+  },
+  {
+    "label": "Invalid completion type",
+    "input": {
+      "installationOrigin": "OWN",
+      "recordVerification": "VERIFIED",
+      "warrantyStatus": "ACTIVE",
+      "requestComplete": "true"
+    },
+    "expected": {
+      "decision": "WYMAGA_UWAGI",
+      "reason": "INVALID_INPUT"
+    }
+  },
+  {
+    "label": "Invalid warranty",
+    "input": {
+      "installationOrigin": "OWN",
+      "recordVerification": "VERIFIED",
+      "warrantyStatus": "OTHER",
+      "requestComplete": true
+    },
+    "expected": {
+      "decision": "WYMAGA_UWAGI",
+      "reason": "INVALID_INPUT"
+    }
+  }
+]

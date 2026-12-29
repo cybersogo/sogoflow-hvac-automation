@@ -1,0 +1,14 @@
+.env
+.env.*
+*.pem
+*.key
+*.dump
+*.backup
+*.sqlite*
+*.log
+secrets/
+backups/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
