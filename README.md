@@ -26,6 +26,21 @@ The table describes components present in the historical workflow, not a claim t
 
 [Inspect the sanitized 250-node JSON](workflows/hvac-p2.3-sanitized.json). It retains original node names, types, versions, positions and routing edges. All nodes are disabled, original parameters and credentials removed, and node IDs regenerated. It is an architecture snapshot, not an executable workflow. The exact live DEV graph may differ from this archived candidate.
 
+### Historical development examples
+
+The earlier P2.3 system produced real test outputs for the three intake channels. The following captures were supplied by the project owner, with identifying fields masked or cropped; the remaining Polish message content is unchanged.
+
+[![Owner notification following AI chat intake](screenshots/chat-owner-notification.png)](docs/historical-demo.md)
+
+| Development scenario | Observable output |
+| --- | --- |
+| [Web form](screenshots/form-owner-notification.png) | Structured owner notification with AI summary |
+| [AI chat](screenshots/chat-conversation-excerpt.png) | Multi-turn collection of requirements and contact details |
+| [New email request](screenshots/email-new-request.png) | Automatic acknowledgment and missing-field questions |
+| [Email safety escalation](screenshots/email-safety-escalation.png) | Safety-oriented response and employee-handling labels |
+
+[View all five redacted historical captures and technical notes](docs/historical-demo.md). These are archived development outputs, not a live demo or production-release claim.
+
 ### Channel flow
 
 ```mermaid
@@ -127,7 +142,7 @@ See [testing notes](docs/testing.md) and [engineering decisions](docs/engineerin
 
 ```text
 workflows/    Historical architecture snapshot + executable demo workflows
-screenshots/  Generated architecture visualization
+screenshots/  Architecture visualization + redacted historical outputs
 db/           Test-only SQL migrations and authorization fixtures
 tests/        JavaScript, SQL and Python tests
 scripts/      Isolated PostgreSQL demo launcher
