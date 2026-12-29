@@ -1,0 +1,82 @@
+{
+  "name": "sogoFlow HVAC — Three channel component demo",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ],
+      "id": "4c413eca-f663-4a2f-a883-096089e237f5"
+    },
+    {
+      "name": "Form validation extract",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "// Synthetic inputs and adapter around the original form normalization and validation expression.\nfunction evaluate(body) {\n  const input = { all: () => [{json:{body}}] };\n  const normalized = (function($input) {\nreturn $input.all().map((item,index)=>({json:{...item.json,body:{...(item.json.body || {}),service:String(item.json.body?.service || '').trim().toLowerCase()}},pairedItem:{item:index}}));\n  })(input)[0].json;\n  const $json = normalized;\n  const valid = Boolean((!!$json.body.name &&\n  !!$json.body.email &&\n  !!$json.body.phone &&\n  !!$json.body.service &&\n  !!$json.body.city &&\n\n  (\n    (\n      $json.body.service === \"klimatyzacja\" &&\n      !!$json.body.building_type &&\n      !!$json.body.area &&\n      !!$json.body.rooms &&\n      !!$json.body.expected_date &&\n      !!$json.body.budget\n    )\n    ||\n    (\n      $json.body.service === \"wentylacja\" &&\n      !!$json.body.building_type &&\n      !!$json.body.area &&\n      !!$json.body.rooms &&\n      !!$json.body.system_type &&\n      !!$json.body.expected_date &&\n      !!$json.body.budget\n    )\n    ||\n    (\n      $json.body.service === \"rekuperacja\" &&\n      !!$json.body.building_type &&\n      !!$json.body.area &&\n      !!$json.body.floors &&\n      !!$json.body.rooms &&\n      !!$json.body.construction_stage &&\n      !!$json.body.expected_date &&\n      !!$json.body.budget\n    )\n    ||\n    (\n      $json.body.service === \"serwis\" &&\n      !!$json.body.device_type &&\n      !!$json.body.brand &&\n      !!$json.body.problem_description &&\n      !!$json.body.installation_age &&\n      !!$json.body.preferred_date\n    )\n  )));\n  return {service: normalized.body.service, valid};\n}\nconst base = {name:\"Demo Person\",email:\"person@example.test\",phone:\"000000001\",city:\"Demo City\",service:\" KLIMATYZACJA \",building_type:\"mieszkanie\",area:\"60\",rooms:\"2\",expected_date:\"next month\",budget:\"7000\"};\nreturn [\n  {json:{scenario:\"complete form\",...evaluate(base)}},\n  {json:{scenario:\"incomplete form\",...evaluate({...base,area:\"\"})}},\n  {json:{scenario:\"unknown service\",...evaluate({...base,service:\"unknown\"})}}\n];"
+      },
+      "position": [
+        320,
+        -200
+      ],
+      "id": "38eac890-a039-4ed5-b35f-279a8e03fa10"
+    },
+    {
+      "name": "Chat privacy and contact extract",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "// Original local contact extraction and cloud-redaction components; fictional input, no AI calls.\nconst fictional = {session_id:\"demo-session\",message:\"Demo Person, person@example.test\",state:{collected_data:{name:\"Demo Person\",service:\"klimatyzacja\"}},history:[{role:\"user\",content:\"I need air conditioning\"}]};\nconst extracted = (function($json) {\nconst context = $json;\n\nconst text = String(context.message || \"\");\nconst previousData = context.state?.collected_data || {};\n\nconst newData = {};\n\n// EMAIL\nconst emailMatch = text.match(\n  /[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}/i\n);\n\nif (emailMatch) {\n  newData.email = emailMatch[0];\n}\n\n// TELEFON\nconst phoneMatch = text.match(\n  /(?:(?:\\+48|48)[\\s-]?)?(?:\\d[\\s-]?){9}/\n);\n\nif (phoneMatch) {\n  const digits = phoneMatch[0].replace(/\\D/g, \"\");\n\n  if (digits.length === 11 && digits.startsWith(\"48\")) {\n    newData.phone = \"+48\" + digits.slice(2);\n  } else if (digits.length === 9) {\n    newData.phone = digits;\n  }\n}\n\nconst contactFound = Boolean(\n  newData.phone || newData.email\n);\n\nconst mergedData = {\n  ...previousData,\n  ...newData\n};\n\nreturn [\n  {\n    json: {\n      ...context,\n\n      contact_found: contactFound,\n\n      collected_data: mergedData,\n\n      state: {\n        ...(context.state || {}),\n        collected_data: mergedData,\n        handoff_required: true\n      },\n\n      handoff_required: true\n    }\n  }\n];\n})(fictional)[0].json;\nconst cloud = (function($json) {\nconst input = $json;\n\nconst state = input.state || {};\nconst collected = state.collected_data || {};\n\n// -----------------------------\n// PII REDACTION\n// -----------------------------\n\nfunction escapeRegex(value) {\n  return String(value).replace(/[.*+?^${}()|[\\]\\\\]/g, \"\\\\$&\");\n}\n\nfunction sanitizeText(value) {\n  let text = String(value ?? \"\");\n\n  // 1. Dane już znane i zapisane lokalnie\n  const knownValues = [\n    [\"[NAME]\", collected.name],\n    [\"[EMAIL]\", collected.email],\n    [\"[PHONE]\", collected.phone]\n  ];\n\n  for (const [placeholder, raw] of knownValues) {\n    if (!raw) continue;\n\n    const normalized = String(raw).trim();\n\n    if (normalized) {\n      text = text.replace(\n        new RegExp(escapeRegex(normalized), \"gi\"),\n        placeholder\n      );\n    }\n  }\n\n  // Imię i nazwisko po jednoznacznym przedstawieniu się\n  text = text.replace(\n    /\\b(nazywam się|mam na imię)\\s+([A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż'-]+(?:\\s+[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż'-]+){1,2})/gi,\n    \"$1 [NAME]\"\n  );\n  \n  // Typowa odpowiedź na pytanie o dane:\n  // \"Demo Person, person@example.test\"\n  text = text.replace(\n    /^([A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż'-]+\\s+[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż'-]+)\\s*,\\s*(?=[A-Z0-9._%+-]+@)/i,\n    \"[NAME], \"\n  );\n\n  // 2. E-mail\n  text = text.replace(\n    /[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}/gi,\n    \"[EMAIL]\"\n  );\n\n  // 3. Polski numer telefonu\n  text = text.replace(\n    /(?:(?:\\+48|48)[\\s-]?)?(?:\\d[\\s-]?){9}/g,\n    \"[PHONE]\"\n  );\n\n  // 4. PESEL - ostrożnościowo\n  text = text.replace(\n    /\\b\\d{11}\\b/g,\n    \"[PESEL]\"\n  );\n\n  // 5. Polski numer rachunku / IBAN - ostrożnościowo\n  text = text.replace(\n    /\\b(?:PL[\\s-]?)?(?:\\d[\\s-]?){26}\\b/gi,\n    \"[BANK_ACCOUNT]\"\n  );\n\n  // 6. Adres uliczny, gdy klient sam użyje typowego oznaczenia\n  text = text.replace(\n    /\\b(?:ul\\.?|ulica|aleja|al\\.?|os\\.?|osiedle|plac|pl\\.?)\\s+[A-ZĄĆĘŁŃÓŚŹŻa-ząćęłńóśźż0-9 .'-]*?\\d+[A-Za-z]?(?:\\/\\d+[A-Za-z]?)?/gi,\n    \"[ADDRESS]\"\n  );\n\n  return text.trim();\n}\n\n// -----------------------------\n// SAFE HISTORY\n// -----------------------------\n\nconst currentMessage = sanitizeText(input.message);\n\nconst sourceHistory = Array.isArray(input.history)\n  ? input.history\n  : [];\n\nlet safeHistory = sourceHistory\n  .slice(-6)\n  .map(item => ({\n    role: item.role || item.sender || null,\n    content: sanitizeText(\n      item.content ??\n      item.message ??\n      item.text ??\n      \"\"\n    )\n  }));\n\n// Jeśli ostatnia wiadomość historii to ta sama aktualna wiadomość klienta,\n// nie wysyłamy jej drugi raz do chmury.\nif (\n  safeHistory.length > 0 &&\n  safeHistory[safeHistory.length - 1].content === currentMessage &&\n  safeHistory[safeHistory.length - 1].role === \"user\"\n) {\n  safeHistory = safeHistory.slice(0, -1);\n}\n// -----------------------------\n// CLOUD ALLOWLIST\n// -----------------------------\n\nconst cloudSafe = {\n  current_message: currentMessage,\n\n  recent_history: safeHistory,\n\n  state: {\n    intent: state.intent || null,\n\n    case_type: state.case_type || null,\n\n    complete:\n      state.complete === true,\n\n    handoff_required:\n      state.handoff_required === true,\n\n    missing_fields:\n      Array.isArray(state.missing_fields)\n        ? state.missing_fields\n        : [],\n\n    // Wysyłamy tylko nazwy pól, NIE ich wartości.\n    collected_fields:\n      collected && typeof collected === \"object\"\n        ? Object.keys(collected)\n        : []\n  }\n};\n\n// -----------------------------\n// LOCAL DATA STAYS AVAILABLE\n// -----------------------------\n\nreturn [\n  {\n    json: {\n      session_id: input.session_id,\n      cloud_safe: cloudSafe,\n      privacy: {\n        sanitized_for_cloud: true,\n        raw_data_present_in_output: false\n      }\n    }\n  }\n];\n})(extracted)[0].json;\nreturn [{json:{scenario:\"local contact handoff and minimized cloud context\",local_contact_found:extracted.contact_found,local_handoff_required:extracted.handoff_required,cloud_safe:cloud.cloud_safe}}];"
+      },
+      "position": [
+        320,
+        0
+      ],
+      "id": "aba35a17-bd37-4d7b-954c-9729b8d9c702"
+    },
+    {
+      "name": "Email envelope and matching extract",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "// Original envelope normalization, subject ID parsing and match counting.\nfunction normalize(envelope) {\n return (function($input) {\nconst items = $input.all();\n// Existing downstream nodes use .first(): reject batches before claiming ANY event.\nif (items.length !== 1) throw new Error('P1A_SINGLE_EVENT_REQUIRED: split the Gmail batch into separate executions before retrying; no event was claimed.');\nconst input = items[0].json;\nconst inboundId = String(input.id || input.email_id || input.gmail_message_id || '').trim();\nconst threadId = String(input.threadId || input.gmail_thread_id || '').trim();\nconst from = String(input.From || input.sender_email || input.from?.value?.[0]?.address || '');\nconst sender = (from.match(/<([^<>]+)>/)?.[1] || from).trim().toLowerCase();\nif (!inboundId || !threadId || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(sender)) {\n  throw new Error('P1A_INVALID_EMAIL_ENVELOPE: Gmail message id, thread id and sender are required.');\n}\nreturn [{json:{...input,id:inboundId,threadId,inbound_message_id:inboundId,\n  sender_email:sender,Subject:String(input.Subject || input.subject || '')},pairedItem:{item:0}}];\n } )({ all: () => [{json:envelope}] })[0].json;\n}\nfunction matches(records) {\n return (function($input) {\nconst matches = $input.all().map(item => item.json).filter(item => item && item.lead_id);\n\nreturn [\n  {\n    json: {\n      match_count: matches.length,\n      matches\n    }\n  }\n];\n } )({ all: () => records.map(json => ({json})) })[0].json.match_count;\n}\nconst envelope = normalize({id:\"demo-message\",threadId:\"demo-thread\",From:\"Demo Person <person@example.test>\",Subject:\"Re: HVAC-20260101-120000\"});\nconst subject_id = envelope.Subject.match(/\\bHVAC-\\d{8}-\\d{6}(?:-[A-Z0-9]+)?(?![A-Z0-9-])/i)?.[0]?.toUpperCase() || \"\";\nreturn [{json:{scenario:\"normalized email and subject case reference\",sender:envelope.sender_email,subject_id,match_counts:[matches([]),matches([{lead_id:\"demo-a\"}]),matches([{lead_id:\"demo-a\"},{lead_id:\"demo-b\"}])],note:\"Synthetic lookup results; identity verification and Gmail delivery not executed.\"}}];"
+      },
+      "position": [
+        320,
+        200
+      ],
+      "id": "149de914-1dce-4e24-97c8-0595b51bee65"
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Form validation extract",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Chat privacy and contact extract",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Email envelope and matching extract",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

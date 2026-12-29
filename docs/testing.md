@@ -36,3 +36,7 @@ Input checks, role denials, injection-as-literal storage, late-fault rollback, a
 ## Limitations
 
 There is no full production deployment, external provider credential, customer record or confidential infrastructure configuration in this repository. Historical markers are not a substitute for a fresh local test run. The public example does not exercise AI calls, actual customer identity, Gmail delivery, scheduling or the owner UI.
+
+## Portfolio v0.2 update
+
+Nine additional local VM/graph tests pass: form normalization and validation, local contact extraction, synthetic cloud-context minimization, email envelope normalization and mock match counts, manual-only demo graph, and structural validation of the disabled 250-node / 314-edge snapshot. Together with the original 15 tests, the portfolio contains 24 passing JavaScript tests. The new n8n demos have not been independently executed inside the n8n runtime.

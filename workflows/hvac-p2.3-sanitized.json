@@ -1,0 +1,6091 @@
+{
+  "name": "sogoFlow HVAC P2.3 — architecture only (disabled)",
+  "nodes": [
+    {
+      "name": "Receive Chat Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "parameters": {},
+      "position": [
+        -1120,
+        1488
+      ],
+      "id": "706220a3-6120-412c-be3c-0f21299e4428",
+      "disabled": true
+    },
+    {
+      "name": "Postgres Session",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "parameters": {},
+      "position": [
+        -896,
+        1488
+      ],
+      "id": "6ce784f3-d7b8-4a17-8f96-4c3f5a3cfa0a",
+      "disabled": true
+    },
+    {
+      "name": "Postgres State",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "parameters": {},
+      "position": [
+        -672,
+        1488
+      ],
+      "id": "efba963a-d759-433f-9390-5845bedcd1d5",
+      "disabled": true
+    },
+    {
+      "name": "Postgres Message",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "parameters": {},
+      "position": [
+        -448,
+        1488
+      ],
+      "id": "f077227b-263a-410e-867d-0c61a0b20522",
+      "disabled": true
+    },
+    {
+      "name": "Get Chat State",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "parameters": {},
+      "position": [
+        -224,
+        1488
+      ],
+      "id": "5af27fe1-3604-4271-a7b9-44bc0694e9a0",
+      "disabled": true
+    },
+    {
+      "name": "Get Chat History",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "parameters": {},
+      "position": [
+        0,
+        1488
+      ],
+      "id": "b020ca8d-8dcd-4776-8126-4a3644675cac",
+      "disabled": true
+    },
+    {
+      "name": "Get Company Knowledge",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "parameters": {},
+      "position": [
+        224,
+        1488
+      ],
+      "id": "9903d731-6c43-419c-8b30-acf3b47972e6",
+      "disabled": true
+    },
+    {
+      "name": "Build AI Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        448,
+        1488
+      ],
+      "id": "15754711-6652-44dc-8a43-8bc12c1d12c5",
+      "disabled": true
+    },
+    {
+      "name": "Handoff Pending?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        656,
+        1488
+      ],
+      "id": "977d7383-5966-44ac-9caa-0746c7992900",
+      "disabled": true
+    },
+    {
+      "name": "Extract Handoff Contact",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        1072,
+        1184
+      ],
+      "id": "18f31bb4-3562-4f08-b0ea-ebf01533d27e",
+      "disabled": true
+    },
+    {
+      "name": "Contact Found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        1264,
+        1184
+      ],
+      "id": "771f2303-0d08-4bbd-8357-07c85e288ceb",
+      "disabled": true
+    },
+    {
+      "name": "Update Handoff Contact",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "parameters": {},
+      "position": [
+        1488,
+        1168
+      ],
+      "id": "d480d7ef-fe17-4660-a341-226f5179b36a",
+      "disabled": true
+    },
+    {
+      "name": "Build Handoff Contact Reply",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        1760,
+        1168
+      ],
+      "id": "dc227749-e03c-4540-a025-af635524a3aa",
+      "disabled": true
+    },
+    {
+      "name": "Return Handoff Contact Reply",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "parameters": {},
+      "position": [
+        2976,
+        912
+      ],
+      "id": "e8611a61-c9c1-42fb-a346-e763e12a02c7",
+      "disabled": true
+    },
+    {
+      "name": "Sanitize for Cloud",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        976,
+        1568
+      ],
+      "id": "107d3d60-9a2f-4501-9d68-6724eda67057",
+      "disabled": true
+    },
+    {
+      "name": "Classify Intent",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        1280,
+        1568
+      ],
+      "id": "6480b376-ead6-48eb-b50c-0a3079d86450",
+      "disabled": true
+    },
+    {
+      "name": "Parse Intent",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        1584,
+        1568
+      ],
+      "id": "6bdbb479-9d67-493d-b210-4b0fe16f3763",
+      "disabled": true
+    },
+    {
+      "name": "Set Case Priority",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        1808,
+        1568
+      ],
+      "id": "7e698bdb-5bdb-415c-9b47-09d87b3153ab",
+      "disabled": true
+    },
+    {
+      "name": "Select Knowledge",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        2016,
+        1568
+      ],
+      "id": "27bc5a92-632c-44ee-b08d-3658ebf23f21",
+      "disabled": true
+    },
+    {
+      "name": "Handoff Still Pending?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        2224,
+        1568
+      ],
+      "id": "eb0ea547-1c8c-40d8-93aa-6340d261913e",
+      "disabled": true
+    },
+    {
+      "name": "Pending Message is Information?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        2448,
+        1264
+      ],
+      "id": "147d7de5-e0f6-414c-bd20-6e04ed4f5cb1",
+      "disabled": true
+    },
+    {
+      "name": "Information Reply",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "parameters": {},
+      "position": [
+        3408,
+        1168
+      ],
+      "id": "8d0ed8d8-ea5c-498b-b941-3b15cd3dcc00",
+      "disabled": true
+    },
+    {
+      "name": "Validate Information Reply",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        3824,
+        1136
+      ],
+      "id": "2950d75b-ccf1-4a27-8bee-7a03810a8dc5",
+      "disabled": true
+    },
+    {
+      "name": "Requires Human?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        4048,
+        1040
+      ],
+      "id": "14e16324-902f-43b6-a1ac-e96a2fed034d",
+      "disabled": true
+    },
+    {
+      "name": "Set Handoff Required",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "parameters": {},
+      "position": [
+        4272,
+        1216
+      ],
+      "id": "17e206a3-fa0e-4e7f-a72e-9a0cdb66d22b",
+      "disabled": true
+    },
+    {
+      "name": "Build Handoff Reply",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        4512,
+        1216
+      ],
+      "id": "d637e2e3-a4b5-469b-a76e-c5962e6f9d79",
+      "disabled": true
+    },
+    {
+      "name": "Return Handoff Reply",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "parameters": {},
+      "position": [
+        4944,
+        1216
+      ],
+      "id": "5877b7e7-30b4-49a8-a014-e54d014b14e9",
+      "disabled": true
+    },
+    {
+      "name": "Knowledge Reply From Lead?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        4272,
+        976
+      ],
+      "id": "55df4c4e-f5a8-4d75-b0fa-b3eebc5a2d86",
+      "disabled": true
+    },
+    {
+      "name": "Response AI",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "parameters": {},
+      "position": [
+        4496,
+        848
+      ],
+      "id": "b29c821f-3218-4344-809d-ef6bea25e4d6",
+      "disabled": true
+    },
+    {
+      "name": "Save Assistant Message",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "parameters": {},
+      "position": [
+        4928,
+        848
+      ],
+      "id": "e155ea00-d959-4e06-8690-052abce6c938",
+      "disabled": true
+    },
+    {
+      "name": "Return AI Reply",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "parameters": {},
+      "position": [
+        5168,
+        848
+      ],
+      "id": "2dc58590-1a15-404f-a5e1-f9a4621a9729",
+      "disabled": true
+    },
+    {
+      "name": "Postgres Assistant Message",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "parameters": {},
+      "position": [
+        4512,
+        1024
+      ],
+      "id": "a414e49f-9b51-4dab-9d23-0d5c3b4da1ae",
+      "disabled": true
+    },
+    {
+      "name": "Return Stored Assistant Reply",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "parameters": {},
+      "position": [
+        4960,
+        1056
+      ],
+      "id": "44eab00f-f69d-4623-b3eb-df341d2e86c7",
+      "disabled": true
+    },
+    {
+      "name": "Build Pending Handoff Reminder",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        2720,
+        1088
+      ],
+      "id": "419500be-8646-42b4-9ae9-81846bf879d2",
+      "disabled": true
+    },
+    {
+      "name": "Switch Intent",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "parameters": {},
+      "position": [
+        2768,
+        1536
+      ],
+      "id": "db00201b-ff48-454b-8c32-706335f897e3",
+      "disabled": true
+    },
+    {
+      "name": "Build Understanding Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        3184,
+        1632
+      ],
+      "id": "90e33a88-5306-4cea-ab53-a1bf2102e1b3",
+      "disabled": true
+    },
+    {
+      "name": "Extract Private Contact Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        3440,
+        1632
+      ],
+      "id": "c7dd81a7-59b7-4ce5-9148-24e2f795eeeb",
+      "disabled": true
+    },
+    {
+      "name": "Build Understanding Safe Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        3664,
+        1632
+      ],
+      "id": "207cb52e-4314-4065-a7bb-19ae139a3a2e",
+      "disabled": true
+    },
+    {
+      "name": "Understanding AI",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        3904,
+        1648
+      ],
+      "id": "5a69a94c-30c5-4209-8eb5-694fd305d0cd",
+      "disabled": true
+    },
+    {
+      "name": "Parse Understanding",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        4224,
+        1648
+      ],
+      "id": "7d1e1f7b-fb81-4153-a96f-b87574c48f9d",
+      "disabled": true
+    },
+    {
+      "name": "Validate Understanding",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        4448,
+        1648
+      ],
+      "id": "150c45c5-42c8-45b4-ab61-023af69e901e",
+      "disabled": true
+    },
+    {
+      "name": "Merge Private Contact Updates",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        4672,
+        1648
+      ],
+      "id": "15fab593-ce28-4ffd-b146-0646e1a28e04",
+      "disabled": true
+    },
+    {
+      "name": "Build Conversation State",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        4896,
+        1648
+      ],
+      "id": "320a15de-6b5a-444e-86a1-94dfaafaef93",
+      "disabled": true
+    },
+    {
+      "name": "Save Conversation State",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "parameters": {},
+      "position": [
+        5120,
+        1648
+      ],
+      "id": "4cab5a4f-5fd8-445a-bb69-8a1b10428ce7",
+      "disabled": true
+    },
+    {
+      "name": "Dialogue Manager",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        5344,
+        1648
+      ],
+      "id": "17a9d9f7-37f4-4b56-b377-0fa1054cacb2",
+      "disabled": true
+    },
+    {
+      "name": "Needs Knowledge Reply?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        5568,
+        1648
+      ],
+      "id": "f2e12c52-b01e-4a95-afc6-5064bf71554a",
+      "disabled": true
+    },
+    {
+      "name": "Build Lead Knowledge Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        5872,
+        1648
+      ],
+      "id": "13005417-4b61-4892-8dc8-75d58f704928",
+      "disabled": true
+    },
+    {
+      "name": "Build Off-Topic Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        3008,
+        1776
+      ],
+      "id": "971709c6-9cba-4733-af9e-5ca9c9950f37",
+      "disabled": true
+    },
+    {
+      "name": "Return Off-Topic Reply",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "parameters": {},
+      "position": [
+        3792,
+        1872
+      ],
+      "id": "0522cb17-5634-4b13-91dc-2f8b4bf93d61",
+      "disabled": true
+    },
+    {
+      "name": "Receive Lead",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "parameters": {},
+      "position": [
+        -1120,
+        432
+      ],
+      "id": "20a2457d-b280-42b6-b12f-34ebcdd462aa",
+      "disabled": true
+    },
+    {
+      "name": "Validate Lead",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        -896,
+        432
+      ],
+      "id": "005b255c-36ca-42e4-a93d-c202501de8e0",
+      "disabled": true
+    },
+    {
+      "name": "Build Lead Record",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        -672,
+        336
+      ],
+      "id": "1b88a9f7-4652-48b5-b971-7c9065216ca9",
+      "disabled": true
+    },
+    {
+      "name": "Route By Service",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "parameters": {},
+      "position": [
+        -448,
+        288
+      ],
+      "id": "fcd156bf-12d2-4f7d-889a-9254091dcc57",
+      "disabled": true
+    },
+    {
+      "name": "Save Lead to CRM",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "parameters": {},
+      "position": [
+        -224,
+        144
+      ],
+      "id": "23672338-1d2b-416a-8109-4df8cd3ef272",
+      "disabled": true
+    },
+    {
+      "name": "Generate Company Summary",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ],
+      "id": "80a94ff2-c5a8-46db-a289-5ff1f10f7d91",
+      "disabled": true
+    },
+    {
+      "name": "Send Client Confirmation",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "parameters": {},
+      "position": [
+        0,
+        432
+      ],
+      "id": "b28be35e-ad94-45ef-8302-7a9f3806d3e4",
+      "disabled": true
+    },
+    {
+      "name": "Get Full Conversation",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "parameters": {},
+      "position": [
+        0,
+        240
+      ],
+      "id": "f63389ce-7fcc-43b7-8508-b970b726f8ab",
+      "disabled": true
+    },
+    {
+      "name": "Build Conversation Archive",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        224,
+        288
+      ],
+      "id": "dc45faf5-746f-475e-a136-7a33ea8effcc",
+      "disabled": true
+    },
+    {
+      "name": "Send Conversation Archive",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "parameters": {},
+      "position": [
+        448,
+        288
+      ],
+      "id": "8dd824be-fda2-4589-a6d3-c9b38366a01c",
+      "disabled": true
+    },
+    {
+      "name": "Handle Unknown Service",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "parameters": {},
+      "position": [
+        -224,
+        336
+      ],
+      "id": "e925b6ca-aa24-4c5b-bcca-bbca127511ed",
+      "disabled": true
+    },
+    {
+      "name": "Validation Error",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "parameters": {},
+      "position": [
+        -672,
+        528
+      ],
+      "id": "6c914e01-5ff6-4cf0-9a1b-12b0de876dee",
+      "disabled": true
+    },
+    {
+      "name": "Gmail Trigger",
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "parameters": {},
+      "position": [
+        -1776,
+        2784
+      ],
+      "id": "884981ba-1f97-4772-ad96-4a7dbe1707df",
+      "disabled": true
+    },
+    {
+      "name": "Normalize Gmail Trigger Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        -1504,
+        2912
+      ],
+      "id": "480c710f-629e-4e7f-846d-5b2ab4b23d37",
+      "disabled": true
+    },
+    {
+      "name": "External Sender?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        -1280,
+        2912
+      ],
+      "id": "e39cfa65-c78a-47a0-935e-c1765f1f1e1d",
+      "disabled": true
+    },
+    {
+      "name": "Extract Lead ID from Subject",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "parameters": {},
+      "position": [
+        -1024,
+        2896
+      ],
+      "id": "4ee59587-a8b3-4635-865b-bca9097d8b05",
+      "disabled": true
+    },
+    {
+      "name": "Lead ID in Subject?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        -784,
+        2896
+      ],
+      "id": "aa0d65b9-fe19-45af-b412-84b4eeb6bc80",
+      "disabled": true
+    },
+    {
+      "name": "Verify Lead by ID + Email",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "parameters": {},
+      "position": [
+        224,
+        2720
+      ],
+      "id": "489629a6-1b37-4ecc-85be-be51ac6842f1",
+      "disabled": true
+    },
+    {
+      "name": "Lead Verified?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        432,
+        2720
+      ],
+      "id": "51f787ea-b0ff-4af9-92ae-676821eb3893",
+      "disabled": true
+    },
+    {
+      "name": "Resolve Verified Lead",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "parameters": {},
+      "position": [
+        880,
+        2576
+      ],
+      "id": "5b494659-8fa7-4683-843b-6e950fa18fea",
+      "disabled": true
+    },
+    {
+      "name": "Get Resolved Lead",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "parameters": {},
+      "position": [
+        1488,
+        2944
+      ],
+      "id": "ce7e2c80-d950-4d30-bc36-c7b7cc3b1efb",
+      "disabled": true
+    },
+    {
+      "name": "Load Email Thread State",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "parameters": {},
+      "position": [
+        1600,
+        2656
+      ],
+      "id": "a207c1bf-01da-402f-abc0-85c830c45e66",
+      "disabled": true
+    },
+    {
+      "name": "Find Leads by Email",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "parameters": {},
+      "position": [
+        608,
+        2784
+      ],
+      "id": "4297806f-ddb2-4fd0-a909-b3f7a7b3fd4f",
+      "disabled": true
+    },
+    {
+      "name": "Fetch Full Gmail Message",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "parameters": {},
+      "position": [
+        -1424,
+        2496
+      ],
+      "id": "a42453fe-1b72-46eb-ba1a-661b9719128c",
+      "disabled": true
+    },
+    {
+      "name": "Normalize Full Email Content",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        -1200,
+        2496
+      ],
+      "id": "444f5a56-9556-445a-ac0f-5bc981d63e18",
+      "disabled": true
+    },
+    {
+      "name": "Extract Shared Email Contact Deterministic",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        -672,
+        3984
+      ],
+      "id": "cdac7aed-e406-4e3c-95bf-e5b0f8d23f72",
+      "disabled": true
+    },
+    {
+      "name": "Extract Shared Email Name Locally",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "parameters": {},
+      "position": [
+        -368,
+        3984
+      ],
+      "id": "74146bbc-8d06-4431-b7bc-70609c2e3c55",
+      "disabled": true
+    },
+    {
+      "name": "Validate Shared Email Contact",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        -144,
+        4016
+      ],
+      "id": "6583ec3f-a192-4853-a1d4-1a3b1e4beeea",
+      "disabled": true
+    },
+    {
+      "name": "Count Matching Leads",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        800,
+        2768
+      ],
+      "id": "a76a0944-b58b-4cfe-840a-0eda78d522c9",
+      "disabled": true
+    },
+    {
+      "name": "Route Email Match Count",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "parameters": {},
+      "position": [
+        992,
+        2720
+      ],
+      "id": "ab4b62fe-1e89-4cf0-b113-3aca5c13e179",
+      "disabled": true
+    },
+    {
+      "name": "Merge Unresolved Email With Full Content",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        -64,
+        3216
+      ],
+      "id": "5667ad19-b08e-4632-a5de-13a581d1340d",
+      "disabled": true
+    },
+    {
+      "name": "Resolve Single Lead",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "parameters": {},
+      "position": [
+        1360,
+        2832
+      ],
+      "id": "4f0e7892-f514-43ef-9ee4-58d18ab22f86",
+      "disabled": true
+    },
+    {
+      "name": "Build Controlled Email Outcome",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        5808,
+        4064
+      ],
+      "id": "14d2eeb3-40f3-4bbd-887a-a0ceed29d8b6",
+      "disabled": true
+    },
+    {
+      "name": "Save Controlled Email Outcome",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "parameters": {},
+      "position": [
+        6000,
+        4080
+      ],
+      "id": "93bac8d2-b13f-4298-a161-095827a01b7c",
+      "disabled": true
+    },
+    {
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "Portfolio architecture placeholder — original note removed."
+      },
+      "position": [
+        -1392,
+        448
+      ],
+      "id": "fbf27f48-3e25-43c2-8401-c58453f93c34",
+      "disabled": true
+    },
+    {
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "Portfolio architecture placeholder — original note removed."
+      },
+      "position": [
+        -1408,
+        1504
+      ],
+      "id": "2b782488-7265-4530-a30b-408347d0f83f",
+      "disabled": true
+    },
+    {
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "Portfolio architecture placeholder — original note removed."
+      },
+      "position": [
+        -1872,
+        2928
+      ],
+      "id": "5d7f9559-b3dd-40c0-9c4f-44d7363f1c96",
+      "disabled": true
+    },
+    {
+      "name": "Manual Email Test Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        -1936,
+        3232
+      ],
+      "id": "768d580e-be93-4257-b4d3-6fa658f21e06",
+      "disabled": true
+    },
+    {
+      "name": "Controlled Test Email Event",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "parameters": {},
+      "position": [
+        -1744,
+        3216
+      ],
+      "id": "9fe544bb-6009-4572-9741-f69888936ec1",
+      "disabled": true
+    },
+    {
+      "name": "Merge Company Summary and Conversation",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "parameters": {},
+      "position": [
+        224,
+        48
+      ],
+      "id": "f023485d-1a74-4ca5-9887-c85012f4c276",
+      "disabled": true
+    },
+    {
+      "name": "Merge Existing Analysis With Lead",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        5040,
+        2832
+      ],
+      "id": "bfa0ebcc-ccc4-4a50-a6c2-9bb9a72f855d",
+      "disabled": true
+    },
+    {
+      "name": "Merge Lead With Email State",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        1856,
+        2656
+      ],
+      "id": "9a67a72b-eace-4f11-a623-3df458df67a4",
+      "disabled": true
+    },
+    {
+      "name": "Merge Existing Lead With Email Content",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        2000,
+        2480
+      ],
+      "id": "836349a3-2764-46e2-86ff-97f490c44782",
+      "disabled": true
+    },
+    {
+      "name": "Existing Email Has Question?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        6896,
+        3072
+      ],
+      "id": "6f27ddf0-b55d-4196-9d69-fceca1d62a39",
+      "disabled": true
+    },
+    {
+      "name": "Merge Existing Email Reply Content",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "parameters": {},
+      "position": [
+        6480,
+        2432
+      ],
+      "id": "4795d5ce-aa47-4994-8f6c-79b9fdc8619e",
+      "disabled": true
+    },
+    {
+      "name": "Build Email CRM Patch",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        5792,
+        2816
+      ],
+      "id": "28aad68f-27c4-44ad-9c6b-e1ecea822553",
+      "disabled": true
+    },
+    {
+      "name": "Merge CRM Patches",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "parameters": {},
+      "position": [
+        6032,
+        2720
+      ],
+      "id": "1aa13305-2fdd-4e43-8d01-c93efee7bf33",
+      "disabled": true
+    },
+    {
+      "name": "Build Private Contact CRM Patch",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        5664,
+        2608
+      ],
+      "id": "a3e21e82-fad2-4b08-bec1-2342f34bcc0a",
+      "disabled": true
+    },
+    {
+      "name": "Prepare Unresolved Email Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        112,
+        3248
+      ],
+      "id": "b3c55d1a-d355-4d16-8544-8592e4c51972",
+      "disabled": true
+    },
+    {
+      "name": "Merge Pending Email Context",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "parameters": {},
+      "position": [
+        544,
+        3200
+      ],
+      "id": "51792a71-6dcb-415d-97e3-436e0ce75634",
+      "disabled": true
+    },
+    {
+      "name": "Load Pending Email Thread State",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "parameters": {},
+      "position": [
+        272,
+        3280
+      ],
+      "id": "22c677f2-8680-4944-9f60-38468d7b0080",
+      "disabled": true
+    },
+    {
+      "name": "Extract Private Email Contact Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        3328,
+        2464
+      ],
+      "id": "4459465b-b276-4928-af3f-9fa8ed3138ff",
+      "disabled": true
+    },
+    {
+      "name": "Merge Existing Email Understanding",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        4160,
+        2288
+      ],
+      "id": "55d9fef0-41c9-4fb0-b3f9-af291ca7ffe5",
+      "disabled": true
+    },
+    {
+      "name": "Analyze Existing Email Understanding",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        3872,
+        2464
+      ],
+      "id": "e9af45bc-3233-4967-8e02-1d4411ae3b8b",
+      "disabled": true
+    },
+    {
+      "name": "Parse Email Intent",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        3504,
+        2672
+      ],
+      "id": "95c8034c-007c-41b5-b45d-9c9922c2fae0",
+      "disabled": true
+    },
+    {
+      "name": "Merge Existing Email Analysis",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        4880,
+        2608
+      ],
+      "id": "c580dc8b-ff9b-4d8b-9319-63cfcb2d49b2",
+      "disabled": true
+    },
+    {
+      "name": "Validate Email Understanding",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        4576,
+        2496
+      ],
+      "id": "4003988b-6a86-46c1-96b8-7e456c11c362",
+      "disabled": true
+    },
+    {
+      "name": "Extract Unresolved Email Private Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        1216,
+        3696
+      ],
+      "id": "9b31174a-882c-4494-83e2-0572f8a72fc0",
+      "disabled": true
+    },
+    {
+      "name": "Merge Unresolved Analysis With Private Data",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "parameters": {},
+      "position": [
+        3440,
+        3696
+      ],
+      "id": "b0d5d209-54a1-4b9a-8662-1176353cedbc",
+      "disabled": true
+    },
+    {
+      "name": "Parse Unresolved Email Intent",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        2112,
+        3856
+      ],
+      "id": "f755e9e8-9d4f-4a1d-aec0-444e83f0259b",
+      "disabled": true
+    },
+    {
+      "name": "Merge Unresolved Email Analysis",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "parameters": {},
+      "position": [
+        3216,
+        3888
+      ],
+      "id": "dad1da63-c193-485c-a670-ad4a3f2cc24f",
+      "disabled": true
+    },
+    {
+      "name": "Build Unresolved Email Understanding Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        1728,
+        4048
+      ],
+      "id": "2a0c2996-a9b6-4b7b-a75d-fc3584188f6d",
+      "disabled": true
+    },
+    {
+      "name": "Merge Unresolved Email Understanding",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "parameters": {},
+      "position": [
+        2432,
+        4032
+      ],
+      "id": "a0c7d398-85ae-4592-88c6-5564f20c3a04",
+      "disabled": true
+    },
+    {
+      "name": "Analyze Unresolved Email Understanding",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        2016,
+        4112
+      ],
+      "id": "3c0419dc-fbaf-4831-a521-fd7479ee0ee7",
+      "disabled": true
+    },
+    {
+      "name": "Parse Email Knowledge Reply",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        6096,
+        2384
+      ],
+      "id": "5685b661-4912-49f0-91b1-87648e355fe2",
+      "disabled": true
+    },
+    {
+      "name": "Validate Unresolved Email Understanding",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        2944,
+        3936
+      ],
+      "id": "47d241f8-697a-49ff-9b73-9c13deadfc51",
+      "disabled": true
+    },
+    {
+      "name": "Build Company Email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        448,
+        48
+      ],
+      "id": "3e15853c-257a-4f28-a8f6-8f764d8be45b",
+      "disabled": true
+    },
+    {
+      "name": "Send Company Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "parameters": {},
+      "position": [
+        672,
+        48
+      ],
+      "id": "329b748f-5251-43dd-ae82-1ffde809bfe8",
+      "disabled": true
+    },
+    {
+      "name": "Finalize Existing Email Context",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "parameters": {},
+      "position": [
+        5376,
+        2768
+      ],
+      "id": "4396fe12-1caa-4879-bc8a-86c325f7d0f0",
+      "disabled": true
+    },
+    {
+      "name": "Build Existing Email State",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        5904,
+        3040
+      ],
+      "id": "1d1f86f8-627f-4380-b62f-63dfb41fec28",
+      "disabled": true
+    },
+    {
+      "name": "Save Existing Email State",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "parameters": {},
+      "position": [
+        6112,
+        2960
+      ],
+      "id": "301b0307-e416-4b80-9a90-09f0e07a22f5",
+      "disabled": true
+    },
+    {
+      "name": "Build Existing Email Missing Fields Block",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        6672,
+        3072
+      ],
+      "id": "b2b33fb9-205d-48d1-b96a-af7f4cc8adc1",
+      "disabled": true
+    },
+    {
+      "name": "Reply Existing Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "parameters": {},
+      "position": [
+        7136,
+        3088
+      ],
+      "id": "1f36e20b-aef6-4f79-bd8f-47400edd60f1",
+      "disabled": true
+    },
+    {
+      "name": "Prepare Email AI Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        2528,
+        2640
+      ],
+      "id": "2d3b47c6-0ced-48ed-91c5-05c280fcbc1a",
+      "disabled": true
+    },
+    {
+      "name": "Build Existing Email Understanding Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        3056,
+        2464
+      ],
+      "id": "d5ffc4da-9e11-4c40-8101-915a11f19d15",
+      "disabled": true
+    },
+    {
+      "name": "Build Existing Email Understanding Safe Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        3600,
+        2464
+      ],
+      "id": "b8858bf3-d864-41ac-8c7b-da48eaccb646",
+      "disabled": true
+    },
+    {
+      "name": "Sanitize Existing Email for Cloud",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        2944,
+        2672
+      ],
+      "id": "564243b2-5f45-45ad-8800-45e9b4e0fdb1",
+      "disabled": true
+    },
+    {
+      "name": "Classify Existing Email Intent",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        3168,
+        2672
+      ],
+      "id": "94576828-2736-4c7c-ad5d-67ad0f112b12",
+      "disabled": true
+    },
+    {
+      "name": "Build Mixed Email Reply HTML",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        6704,
+        2432
+      ],
+      "id": "640b02cd-b020-4500-99da-cb7c53cd6486",
+      "disabled": true
+    },
+    {
+      "name": "Reply Existing Email With Knowledge",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "parameters": {},
+      "position": [
+        6928,
+        2432
+      ],
+      "id": "fdd5f1a9-3ff4-4c53-9b43-541d045bea29",
+      "disabled": true
+    },
+    {
+      "name": "Combine CRM Patches",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        6272,
+        2704
+      ],
+      "id": "6e6c1814-3f08-4de6-b03b-a9a23123e5d1",
+      "disabled": true
+    },
+    {
+      "name": "CRM Patch Safe?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        6512,
+        2704
+      ],
+      "id": "1f4ff28d-8272-49c2-bbfa-85a8846fb721",
+      "disabled": true
+    },
+    {
+      "name": "Prepare Dynamic CRM Update",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        6736,
+        2672
+      ],
+      "id": "08c33c2b-5c9a-43b6-a5d7-6fde98844056",
+      "disabled": true
+    },
+    {
+      "name": "Apply Email CRM Patch",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "parameters": {},
+      "position": [
+        6960,
+        2640
+      ],
+      "id": "6d157f0d-c81e-4266-8e20-0de1c3819624",
+      "disabled": true
+    },
+    {
+      "name": "Record CRM Patch No-Op",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        5616,
+        3024
+      ],
+      "id": "e1bbc973-6454-49b1-a59c-d84f08548a3d",
+      "disabled": true
+    },
+    {
+      "name": "Pending Safety Clarification?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        720,
+        3168
+      ],
+      "id": "ea2c809c-67d3-4dde-9b3a-6145dcc90e6f",
+      "disabled": true
+    },
+    {
+      "name": "Classify Safety Clarification Reply",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "parameters": {},
+      "position": [
+        976,
+        3152
+      ],
+      "id": "476c171b-4814-45b3-ac00-b3f23aedc11e",
+      "disabled": true
+    },
+    {
+      "name": "Parse Safety Clarification Reply",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        1200,
+        3152
+      ],
+      "id": "6a3615bd-8b5a-4106-8b0b-6f831ac10b5f",
+      "disabled": true
+    },
+    {
+      "name": "Route Safety Clarification Result",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "parameters": {},
+      "position": [
+        1392,
+        3136
+      ],
+      "id": "e66e393f-6be3-45d0-91ca-382afc5cd5dd",
+      "disabled": true
+    },
+    {
+      "name": "Build Safe Breakdown Choice State",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        1616,
+        3184
+      ],
+      "id": "eabb71a7-d017-4dae-adc6-5bd62e176afa",
+      "disabled": true
+    },
+    {
+      "name": "Save Pending Breakdown State",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "parameters": {},
+      "position": [
+        6368,
+        4752
+      ],
+      "id": "faacc61b-3fef-47e5-8e9f-b45a023ece6e",
+      "disabled": true
+    },
+    {
+      "name": "Build Breakdown Choice Reply",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        6576,
+        4656
+      ],
+      "id": "6e1a46b4-dcad-4d7c-8502-bbfb51ca8fe6",
+      "disabled": true
+    },
+    {
+      "name": "Reply Breakdown Choice",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "parameters": {},
+      "position": [
+        6816,
+        4656
+      ],
+      "id": "3b62847c-d4c4-4f49-a4ea-040a0e8148ac",
+      "disabled": true
+    },
+    {
+      "name": "Restore Pending Breakdown For Lead",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        2560,
+        3376
+      ],
+      "id": "a5d486fe-7d5b-4770-9687-f5a15bcd5242",
+      "disabled": true
+    },
+    {
+      "name": "Build New Email Lead Candidate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        4944,
+        3808
+      ],
+      "id": "526012aa-0d21-4feb-88b2-9796de921b59",
+      "disabled": true
+    },
+    {
+      "name": "Prepare New Email Lead Record",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        5136,
+        3808
+      ],
+      "id": "51920ce8-e4e9-477e-8a1e-4d6aa86e3ad9",
+      "disabled": true
+    },
+    {
+      "name": "Save New Email Lead to CRM",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "parameters": {},
+      "position": [
+        5376,
+        3808
+      ],
+      "id": "ea1e9daf-1e12-46cc-8198-7ac14c2397e8",
+      "disabled": true
+    },
+    {
+      "name": "Save Email Thread Mapping",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "parameters": {},
+      "position": [
+        5632,
+        3728
+      ],
+      "id": "36a6f5d4-378d-45b6-815c-b85c5095725c",
+      "disabled": true
+    },
+    {
+      "name": "Safety Escalation?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        5888,
+        3840
+      ],
+      "id": "3df8fab7-50ce-4298-87ab-f75649044729",
+      "disabled": true
+    },
+    {
+      "name": "Build Human-Only Reply",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        6416,
+        3728
+      ],
+      "id": "5c4d6ca5-f79d-47fa-aa2f-7c8e95f86a13",
+      "disabled": true
+    },
+    {
+      "name": "Reply Human-Only Breakdown",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "parameters": {},
+      "position": [
+        6608,
+        3728
+      ],
+      "id": "8ef55aab-c0a1-42a1-8434-b56bd85dacd5",
+      "disabled": true
+    },
+    {
+      "name": "Build Missing Fields Email Block",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        6224,
+        4016
+      ],
+      "id": "31fff1ec-1a54-42da-b2bc-af0f5a70dbcb",
+      "disabled": true
+    },
+    {
+      "name": "Send New Email Reply Lead Reply",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "parameters": {},
+      "position": [
+        6464,
+        4016
+      ],
+      "id": "6ca4a7c9-382b-41ef-ad99-f2f630246318",
+      "disabled": true
+    },
+    {
+      "name": "Should Notify Company Now?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        5888,
+        3616
+      ],
+      "id": "34316c5f-dd78-4601-860d-3ac8195578e2",
+      "disabled": true
+    },
+    {
+      "name": "Company Notification Needed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        6112,
+        3536
+      ],
+      "id": "78b37cda-564a-4fec-9b73-98b60b981275",
+      "disabled": true
+    },
+    {
+      "name": "Build Company Lead Notification",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        6352,
+        3376
+      ],
+      "id": "43d89db1-63ad-4cf4-8f62-6dabc2768c67",
+      "disabled": true
+    },
+    {
+      "name": "Send Company Lead Notification",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "parameters": {},
+      "position": [
+        6576,
+        3376
+      ],
+      "id": "98c3a5f7-aeb5-4044-ac33-4bfc42428fde",
+      "disabled": true
+    },
+    {
+      "name": "Mark Company Notified",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "parameters": {},
+      "position": [
+        6800,
+        3376
+      ],
+      "id": "af64f898-2739-4112-a577-308548168554",
+      "disabled": true
+    },
+    {
+      "name": "Build Safety Clarification State",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        6096,
+        4512
+      ],
+      "id": "9b2a1e45-547d-4af5-ad0c-37f4a42bab7c",
+      "disabled": true
+    },
+    {
+      "name": "Save Safety Clarification State",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "parameters": {},
+      "position": [
+        6320,
+        4512
+      ],
+      "id": "e1000526-46d8-409c-b925-7b9943898f51",
+      "disabled": true
+    },
+    {
+      "name": "Build Safety Clarification Reply",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        6544,
+        4512
+      ],
+      "id": "a9cd88bc-9ca0-49a4-9d6b-06e63e8e2086",
+      "disabled": true
+    },
+    {
+      "name": "Reply Safety Clarification",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "parameters": {},
+      "position": [
+        6752,
+        4512
+      ],
+      "id": "c6310c74-511c-4e20-a7a3-03eedcfb3698",
+      "disabled": true
+    },
+    {
+      "name": "Pending Resolution Choice?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        896,
+        3552
+      ],
+      "id": "9eceb7f0-7ce9-4e3e-ac2f-40a8a1f3991b",
+      "disabled": true
+    },
+    {
+      "name": "Classify Pending Breakdown Choice",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "parameters": {},
+      "position": [
+        1808,
+        3472
+      ],
+      "id": "a677c5ba-eb1e-483c-9f5a-1c737a9a8f56",
+      "disabled": true
+    },
+    {
+      "name": "Parse Pending Breakdown Choice",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        2016,
+        3456
+      ],
+      "id": "aa01f453-c7f4-4d18-a60b-2d713c6eaf1f",
+      "disabled": true
+    },
+    {
+      "name": "Route Pending Breakdown Choice",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "parameters": {},
+      "position": [
+        2240,
+        3440
+      ],
+      "id": "1e151f02-162f-4edf-9f8d-9f23848aa140",
+      "disabled": true
+    },
+    {
+      "name": "Build Self-Service Breakdown State",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        2624,
+        3568
+      ],
+      "id": "5690e9df-12d1-453d-89cd-b580368bf733",
+      "disabled": true
+    },
+    {
+      "name": "Save Self-Service Breakdown State",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "parameters": {},
+      "position": [
+        2880,
+        3616
+      ],
+      "id": "bf40c582-68c2-4e8f-939a-746eacccc512",
+      "disabled": true
+    },
+    {
+      "name": "Sanitize Unresolved Email for Cloud",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        1456,
+        3984
+      ],
+      "id": "20fef799-dd1c-4072-8b6d-eedaa7ac9342",
+      "disabled": true
+    },
+    {
+      "name": "Classify Unresolved Email Intent",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        1712,
+        3856
+      ],
+      "id": "c7f2cd7a-20c3-4474-8dfa-59193da75eb8",
+      "disabled": true
+    },
+    {
+      "name": "Parse Existing Email Understanding",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        4304,
+        2480
+      ],
+      "id": "ef3990e6-0942-4e4a-83a1-0b48e38f7343",
+      "disabled": true
+    },
+    {
+      "name": "Needs Email Knowledge Reply?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        5120,
+        2480
+      ],
+      "id": "d6565de1-0040-499d-84fa-eee0cdfa2823",
+      "disabled": true
+    },
+    {
+      "name": "Load Existing Email Company Knowledge",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "parameters": {},
+      "position": [
+        5344,
+        2384
+      ],
+      "id": "13324e6d-90d6-42d2-85d5-97f781d84501",
+      "disabled": true
+    },
+    {
+      "name": "Build Existing Email Knowledge Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        5600,
+        2384
+      ],
+      "id": "b8bfc171-6809-4694-a482-b1e0b62542ee",
+      "disabled": true
+    },
+    {
+      "name": "AI Email Knowledge Reply",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "parameters": {},
+      "position": [
+        5872,
+        2384
+      ],
+      "id": "391e510e-c479-41bc-bd0f-5c179103fa98",
+      "disabled": true
+    },
+    {
+      "name": "Unresolved Email Is Information?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        3680,
+        3632
+      ],
+      "id": "f60e463d-67ab-49d1-899f-e950735a7ba9",
+      "disabled": true
+    },
+    {
+      "name": "Get Unresolved Email Company Knowledge",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "parameters": {},
+      "position": [
+        3904,
+        3536
+      ],
+      "id": "adeedba4-7bff-4b30-b212-a41c7177eb90",
+      "disabled": true
+    },
+    {
+      "name": "Build Unresolved Email Knowledge Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        4128,
+        3536
+      ],
+      "id": "f7368905-4d06-4c52-aaba-fbff66f2b784",
+      "disabled": true
+    },
+    {
+      "name": "AI Unresolved Email Knowledge Reply",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "parameters": {},
+      "position": [
+        4400,
+        3536
+      ],
+      "id": "b79cb4d9-ab60-4ef6-a3df-36c4b5823e4c",
+      "disabled": true
+    },
+    {
+      "name": "Parse Unresolved Email Knowledge Reply",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        4640,
+        3536
+      ],
+      "id": "7cf3afcb-0d92-4a41-8627-d33161054d59",
+      "disabled": true
+    },
+    {
+      "name": "Unresolved Info Requires Human?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        4864,
+        3520
+      ],
+      "id": "43fdf9ed-cca6-4254-88bb-d252b3a49965",
+      "disabled": true
+    },
+    {
+      "name": "Build Unresolved Info Reply HTML",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        5056,
+        3632
+      ],
+      "id": "0e1170dc-1830-4d44-b88e-34665666b7ce",
+      "disabled": true
+    },
+    {
+      "name": "Reply Unresolved Info Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "parameters": {},
+      "position": [
+        5328,
+        3632
+      ],
+      "id": "8ffb452d-42e7-4a13-8789-084749ca9b84",
+      "disabled": true
+    },
+    {
+      "name": "Route Unresolved Email Case",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "parameters": {},
+      "position": [
+        3760,
+        4032
+      ],
+      "id": "88b242c0-e0b7-4124-8737-f8df7a45921b",
+      "disabled": true
+    },
+    {
+      "name": "Classify Breakdown Resolution",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "parameters": {},
+      "position": [
+        4272,
+        4064
+      ],
+      "id": "af167298-eaee-4da6-b78f-7b7f5941f212",
+      "disabled": true
+    },
+    {
+      "name": "Parse Breakdown Resolution",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        4496,
+        4064
+      ],
+      "id": "2159a822-eed6-4495-bf3c-617abfb30c0c",
+      "disabled": true
+    },
+    {
+      "name": "Route Breakdown Resolution",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "parameters": {},
+      "position": [
+        4720,
+        4032
+      ],
+      "id": "cfceea75-7365-465b-93da-157d64e3cd7b",
+      "disabled": true
+    },
+    {
+      "name": "Assess Breakdown Safety",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "parameters": {},
+      "position": [
+        4992,
+        4112
+      ],
+      "id": "19dc3067-6450-47b2-a769-cf89b9fc6945",
+      "disabled": true
+    },
+    {
+      "name": "Parse Breakdown Safety",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        5200,
+        4160
+      ],
+      "id": "aa840025-69de-4940-86e9-595d7a334c81",
+      "disabled": true
+    },
+    {
+      "name": "Route Breakdown Safety",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "parameters": {},
+      "position": [
+        5392,
+        4192
+      ],
+      "id": "dd834ab3-d8be-4ce4-828a-1e00ba71b3e2",
+      "disabled": true
+    },
+    {
+      "name": "Route Safe Breakdown Preference",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "parameters": {},
+      "position": [
+        5600,
+        4752
+      ],
+      "id": "42c8dcc2-36f3-4ea4-8979-f90e92af6509",
+      "disabled": true
+    },
+    {
+      "name": "Build Pending Breakdown State",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        6096,
+        4816
+      ],
+      "id": "f8864768-7018-445a-a1f4-b64ac68d912c",
+      "disabled": true
+    },
+    {
+      "name": "Prepare Human-Only Breakdown",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        5648,
+        4208
+      ],
+      "id": "ba7877c1-8132-40a7-883b-1bd533974e01",
+      "disabled": true
+    },
+    {
+      "name": "Human Service Despite Unclear Safety?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        5872,
+        4400
+      ],
+      "id": "bc436058-bfad-4cea-8e22-4c8f0f20bbdb",
+      "disabled": true
+    },
+    {
+      "name": "Parse Unresolved Email Understanding",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        2672,
+        3936
+      ],
+      "id": "e5306f6c-e15a-48e9-a442-fa3b180d4d2d",
+      "disabled": true
+    },
+    {
+      "name": "Route Existing Email Case Relation ",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "parameters": {},
+      "position": [
+        4176,
+        2672
+      ],
+      "id": "57394c28-6277-4503-9b43-8763bd2ee478",
+      "disabled": true
+    },
+    {
+      "name": "Prepare New Case From Existing Thread",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        3888,
+        2976
+      ],
+      "id": "d4a8dd1c-6e9f-466a-9022-ad04958de88c",
+      "disabled": true
+    },
+    {
+      "name": "Find Email Thread Mapping",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "parameters": {},
+      "position": [
+        -560,
+        2912
+      ],
+      "id": "629388e7-0eb2-445e-bfe0-e6e196ef56c9",
+      "disabled": true
+    },
+    {
+      "name": "Valid Email Thread Mapping?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        -304,
+        2912
+      ],
+      "id": "a6904230-e6c4-405e-8b12-a27ae6377c1d",
+      "disabled": true
+    },
+    {
+      "name": "Resolve Lead From Thread Mapping",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "parameters": {},
+      "position": [
+        480,
+        2992
+      ],
+      "id": "5e4fff45-0bd5-497a-8fc2-61c114cf1469",
+      "disabled": true
+    },
+    {
+      "name": "Existing Email Is Breakdown?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        3856,
+        2688
+      ],
+      "id": "7253d902-75cf-4be8-bb41-73f6f1f10408",
+      "disabled": true
+    },
+    {
+      "name": "Prepare Breakdown Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        4176,
+        4288
+      ],
+      "id": "78bac8bf-9549-45dd-b03b-c6ed1f14f23c",
+      "disabled": true
+    },
+    {
+      "name": "Route Human-Only Breakdown Origin",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "parameters": {},
+      "position": [
+        5872,
+        4224
+      ],
+      "id": "7990108b-d988-45fb-8b02-d24dc746d3b7",
+      "disabled": true
+    },
+    {
+      "name": "Prepare Existing Human-Only Breakdown",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        6128,
+        4272
+      ],
+      "id": "0777d92a-1744-46a8-bb01-2091cf4e3372",
+      "disabled": true
+    },
+    {
+      "name": "Build Existing Breakdown State",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        6336,
+        4272
+      ],
+      "id": "b7920a56-05ee-4c4c-bc97-796ded283d91",
+      "disabled": true
+    },
+    {
+      "name": "Existing State Safety Escalation?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        6336,
+        2960
+      ],
+      "id": "5c4d49b3-58d1-46f2-9f88-89c7b1b1fb69",
+      "disabled": true
+    },
+    {
+      "name": "Build Existing Human-Only Reply",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        6560,
+        2912
+      ],
+      "id": "8d991cba-b5e8-49e5-be8b-c57bcdbf6563",
+      "disabled": true
+    },
+    {
+      "name": "P1A Claim Inbound Event",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "parameters": {},
+      "position": [
+        -1240,
+        3072
+      ],
+      "id": "3a9933ef-2815-4fee-ab45-87232acd1d63",
+      "disabled": true
+    },
+    {
+      "name": "P1A Inbound Event Claimed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        -1040,
+        3072
+      ],
+      "id": "1e856723-3939-426a-9e33-c09dde94f9ef",
+      "disabled": true
+    },
+    {
+      "name": "P1A Restore Claimed Email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        -840,
+        3392
+      ],
+      "id": "4c7db57e-1fb5-4906-9ebc-5f53d01df92a",
+      "disabled": true
+    },
+    {
+      "name": "P1A Duplicate Event Outcome",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        -840,
+        3120
+      ],
+      "id": "e5cb68a0-c9b2-4471-890e-64c9a05c1e45",
+      "disabled": true
+    },
+    {
+      "name": "P1A Manual Email Fixture?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        -640,
+        3072
+      ],
+      "id": "5ee255fd-2322-48e3-9e22-3a4af03d8915",
+      "disabled": true
+    },
+    {
+      "name": "P1A Controlled Routing Outcome",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        1600,
+        3700
+      ],
+      "id": "8a097fe9-d9ff-4619-96f3-3149ee51ceb3",
+      "disabled": true
+    },
+    {
+      "name": "P1A Normalize Form Service",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        -1472,
+        0
+      ],
+      "id": "a5ab04c4-b538-4c2c-bacc-afada56087de",
+      "disabled": true
+    },
+    {
+      "name": "P1B Validate Subject Candidate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        1900,
+        4340
+      ],
+      "id": "7c8e316c-f16b-4079-9e17-58dee9652b02",
+      "disabled": true
+    },
+    {
+      "name": "P1B Resolved Candidate Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        1900,
+        4620
+      ],
+      "id": "a62da9cd-60ba-4773-9c67-6d81cd6d9a80",
+      "disabled": true
+    },
+    {
+      "name": "P1B Validate Resolved Candidate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        1900,
+        5320
+      ],
+      "id": "44432ba6-2873-49e2-b89c-a73601be8902",
+      "disabled": true
+    },
+    {
+      "name": "P1B Resolved Candidate OK?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        1900,
+        5460
+      ],
+      "id": "1853f23d-4886-4f12-9822-a54ce9fad84d",
+      "disabled": true
+    },
+    {
+      "name": "P1B Validate Thread Mapping",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        1900,
+        5880
+      ],
+      "id": "8234409e-e475-49b8-aec9-898d6fc9b1e5",
+      "disabled": true
+    },
+    {
+      "name": "P1B Mapping Unresolved OK?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        1900,
+        6160
+      ],
+      "id": "b41dcf2a-103d-4037-be48-b8a65ddab553",
+      "disabled": true
+    },
+    {
+      "name": "P1B Identity Failure Outcome",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        1900,
+        6300
+      ],
+      "id": "aeaa238b-520e-440d-8ca5-fc0295270993",
+      "disabled": true
+    },
+    {
+      "name": "P2 Enforce Existing Identity",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        2300,
+        4500
+      ],
+      "id": "ab2ddd35-0e75-4b7f-9b2c-0497593913bd",
+      "disabled": true
+    },
+    {
+      "name": "P2 Controlled Outcome",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        2600,
+        4500
+      ],
+      "id": "2417a8ff-c3c8-4c22-9d09-f37be2eb94f2",
+      "disabled": true
+    },
+    {
+      "name": "P2 Unresolved New Case?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        2900,
+        4500
+      ],
+      "id": "f87633cf-20b1-475e-8209-73a0f326477f",
+      "disabled": true
+    },
+    {
+      "name": "P2 New Lead Allowed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        2300,
+        4860
+      ],
+      "id": "b630f4bd-5d3f-4670-8e37-c9a4efb79e6d",
+      "disabled": true
+    },
+    {
+      "name": "P2 Existing Write Context OK?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        2900,
+        4860
+      ],
+      "id": "8e0e3f2a-ceff-4fd4-b342-20204064bb1d",
+      "disabled": true
+    },
+    {
+      "name": "P2 Patch No-Op Allowed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        2600,
+        5040
+      ],
+      "id": "28fb260c-02e6-4324-8d88-528d673916c0",
+      "disabled": true
+    },
+    {
+      "name": "P2 CRM Write Allowed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        3200,
+        5040
+      ],
+      "id": "8838d815-b849-4a36-8e6c-6dbe2cbe3f92",
+      "disabled": true
+    },
+    {
+      "name": "P2 CRM Write Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        2300,
+        5220
+      ],
+      "id": "17d8bfe4-dd57-494a-b604-44a4350d779d",
+      "disabled": true
+    },
+    {
+      "name": "P2 Existing Patch Committed",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        2600,
+        5220
+      ],
+      "id": "b9f3bdf4-b55b-400f-9ace-9089d69432e5",
+      "disabled": true
+    },
+    {
+      "name": "P2 Route Existing Safety",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        2900,
+        5400
+      ],
+      "id": "ee9e03b4-882e-467e-a28d-fa6d8ec3f0b1",
+      "disabled": true
+    },
+    {
+      "name": "P2 Existing Safety Action",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "parameters": {},
+      "position": [
+        3200,
+        5400
+      ],
+      "id": "fe8e0d2d-a248-4868-b3d5-394d8fcae691",
+      "disabled": true
+    },
+    {
+      "name": "P2 Restore Existing Reply Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        2300,
+        5940
+      ],
+      "id": "5fc3cb34-1116-4665-8082-80dde100f58f",
+      "disabled": true
+    },
+    {
+      "name": "P2 New Notification Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        2600,
+        5940
+      ],
+      "id": "c3ee53c6-ef67-4a98-bce8-3ff264441124",
+      "disabled": true
+    },
+    {
+      "name": "P2 Existing Notification Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        2900,
+        5940
+      ],
+      "id": "5d88efa9-dc7d-4b9d-8257-285a9e1562e5",
+      "disabled": true
+    },
+    {
+      "name": "P2 Claim Company Notification",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "parameters": {},
+      "position": [
+        2600,
+        6120
+      ],
+      "id": "643127a2-a6f7-458f-94ed-8ecca2351205",
+      "disabled": true
+    },
+    {
+      "name": "P2.1 Read Durable Case Safety",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "parameters": {},
+      "position": [
+        2200,
+        6600
+      ],
+      "id": "0ec0f079-e80e-4ce6-b0a7-a8051f260b27",
+      "disabled": true
+    },
+    {
+      "name": "P2.2 Check Existing Ownership",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        4200,
+        2840
+      ],
+      "id": "6b5f03de-b60d-4514-9e93-999ebfc86eef",
+      "disabled": true
+    },
+    {
+      "name": "P2.2 Existing Ownership OK?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        4500,
+        2200
+      ],
+      "id": "d822d7d4-0f33-4fab-9ae9-df48a8f50ebc",
+      "disabled": true
+    },
+    {
+      "name": "P2.2 Ownership Handoff",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        4800,
+        2400
+      ],
+      "id": "4cba5d68-077f-42de-bebe-dc59d55363e5",
+      "disabled": true
+    },
+    {
+      "name": "P2.3 Prepare Case Labels",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        -1400,
+        7100
+      ],
+      "id": "0e2ece85-2012-4e5b-b81b-1df63de52f3e",
+      "disabled": true
+    },
+    {
+      "name": "P2.3 Prepare Review Label",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        -1400,
+        7280
+      ],
+      "id": "c2bd4d36-72dd-4219-a6fe-37942b60cc44",
+      "disabled": true
+    },
+    {
+      "name": "P2.3 Prepare Info Label",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        -1400,
+        7460
+      ],
+      "id": "3dfb4fa5-b6c7-4034-aad9-8c1680f6944e",
+      "disabled": true
+    },
+    {
+      "name": "P2.3 List Gmail Labels",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "parameters": {},
+      "position": [
+        -1100,
+        7280
+      ],
+      "id": "596609cb-8e5a-4aac-8921-7314aaf66e79",
+      "disabled": true
+    },
+    {
+      "name": "P2.3 Resolve Gmail Labels",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        -800,
+        7280
+      ],
+      "id": "6c1da286-1257-4a3c-9c9a-6ae0fcf2cf99",
+      "disabled": true
+    },
+    {
+      "name": "P2.3 Label Exists?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "parameters": {},
+      "position": [
+        -500,
+        7280
+      ],
+      "id": "d45cf05a-ab6b-4dcd-9e45-889b16238201",
+      "disabled": true
+    },
+    {
+      "name": "P2.3 Create Gmail Label",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "parameters": {},
+      "position": [
+        -200,
+        7460
+      ],
+      "id": "1f362aac-71cb-4666-a55a-2ae85c4aafc6",
+      "disabled": true
+    },
+    {
+      "name": "P2.3 Validate Created Label",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {},
+      "position": [
+        100,
+        7460
+      ],
+      "id": "edf155bb-e193-4546-9431-a54f2d443f7c",
+      "disabled": true
+    },
+    {
+      "name": "P2.3 Apply Gmail Label",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "parameters": {},
+      "position": [
+        400,
+        7280
+      ],
+      "id": "10a3b036-4ef0-4db2-8bac-5d9096685a7b",
+      "disabled": true
+    },
+    {
+      "name": "Prepare R06 Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "parameters": {},
+      "position": [
+        -224,
+        608
+      ],
+      "id": "d679e578-e57d-4693-b0c0-49773b50525b",
+      "disabled": true
+    },
+    {
+      "name": "HVAC DEV - R06 Qualification",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "parameters": {},
+      "position": [
+        0,
+        608
+      ],
+      "id": "e4400ff7-f5a2-4455-a1a7-58e700251577",
+      "disabled": true
+    }
+  ],
+  "connections": {
+    "Receive Chat Webhook": {
+      "main": [
+        [
+          {
+            "node": "Postgres Session",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Session": {
+      "main": [
+        [
+          {
+            "node": "Postgres State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres State": {
+      "main": [
+        [
+          {
+            "node": "Postgres Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Message": {
+      "main": [
+        [
+          {
+            "node": "Get Chat State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Chat State": {
+      "main": [
+        [
+          {
+            "node": "Get Chat History",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Chat History": {
+      "main": [
+        [
+          {
+            "node": "Get Company Knowledge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Company Knowledge": {
+      "main": [
+        [
+          {
+            "node": "Build AI Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build AI Context": {
+      "main": [
+        [
+          {
+            "node": "Handoff Pending?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Handoff Pending?": {
+      "main": [
+        [
+          {
+            "node": "Extract Handoff Contact",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Sanitize for Cloud",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Handoff Contact": {
+      "main": [
+        [
+          {
+            "node": "Contact Found?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contact Found?": {
+      "main": [
+        [
+          {
+            "node": "Update Handoff Contact",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Sanitize for Cloud",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Handoff Contact": {
+      "main": [
+        [
+          {
+            "node": "Build Handoff Contact Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Handoff Contact Reply": {
+      "main": [
+        [
+          {
+            "node": "Return Handoff Contact Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sanitize for Cloud": {
+      "main": [
+        [
+          {
+            "node": "Classify Intent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify Intent": {
+      "main": [
+        [
+          {
+            "node": "Parse Intent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Intent": {
+      "main": [
+        [
+          {
+            "node": "Set Case Priority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Case Priority": {
+      "main": [
+        [
+          {
+            "node": "Select Knowledge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select Knowledge": {
+      "main": [
+        [
+          {
+            "node": "Handoff Still Pending?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Handoff Still Pending?": {
+      "main": [
+        [
+          {
+            "node": "Pending Message is Information?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Switch Intent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pending Message is Information?": {
+      "main": [
+        [
+          {
+            "node": "Information Reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Pending Handoff Reminder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Information Reply": {
+      "main": [
+        [
+          {
+            "node": "Validate Information Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Information Reply": {
+      "main": [
+        [
+          {
+            "node": "Requires Human?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Requires Human?": {
+      "main": [
+        [
+          {
+            "node": "Set Handoff Required",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Knowledge Reply From Lead?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Handoff Required": {
+      "main": [
+        [
+          {
+            "node": "Build Handoff Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Handoff Reply": {
+      "main": [
+        [
+          {
+            "node": "Return Handoff Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Knowledge Reply From Lead?": {
+      "main": [
+        [
+          {
+            "node": "Response AI",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Postgres Assistant Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Response AI": {
+      "main": [
+        [
+          {
+            "node": "Save Assistant Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Assistant Message": {
+      "main": [
+        [
+          {
+            "node": "Return AI Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Assistant Message": {
+      "main": [
+        [
+          {
+            "node": "Return Stored Assistant Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Pending Handoff Reminder": {
+      "main": [
+        [
+          {
+            "node": "Return Handoff Contact Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch Intent": {
+      "main": [
+        [
+          {
+            "node": "Information Reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Understanding Context",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Handoff Required",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Off-Topic Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Understanding Context": {
+      "main": [
+        [
+          {
+            "node": "Extract Private Contact Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Private Contact Data": {
+      "main": [
+        [
+          {
+            "node": "Build Understanding Safe Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Understanding Safe Context": {
+      "main": [
+        [
+          {
+            "node": "Understanding AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Understanding AI": {
+      "main": [
+        [
+          {
+            "node": "Parse Understanding",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Understanding": {
+      "main": [
+        [
+          {
+            "node": "Validate Understanding",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Understanding": {
+      "main": [
+        [
+          {
+            "node": "Merge Private Contact Updates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Private Contact Updates": {
+      "main": [
+        [
+          {
+            "node": "Build Conversation State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Conversation State": {
+      "main": [
+        [
+          {
+            "node": "Save Conversation State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Conversation State": {
+      "main": [
+        [
+          {
+            "node": "Dialogue Manager",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dialogue Manager": {
+      "main": [
+        [
+          {
+            "node": "Needs Knowledge Reply?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Needs Knowledge Reply?": {
+      "main": [
+        [
+          {
+            "node": "Build Lead Knowledge Context",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Response AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Lead Knowledge Context": {
+      "main": [
+        [
+          {
+            "node": "Information Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Off-Topic Message": {
+      "main": [
+        [
+          {
+            "node": "Return Off-Topic Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive Lead": {
+      "main": [
+        [
+          {
+            "node": "P1A Normalize Form Service",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Lead": {
+      "main": [
+        [
+          {
+            "node": "Build Lead Record",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Validation Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Lead Record": {
+      "main": [
+        [
+          {
+            "node": "Route By Service",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route By Service": {
+      "main": [
+        [
+          {
+            "node": "Save Lead to CRM",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save Lead to CRM",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save Lead to CRM",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save Lead to CRM",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Prepare R06 Input",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Handle Unknown Service",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Lead to CRM": {
+      "main": [
+        [
+          {
+            "node": "Generate Company Summary",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send Client Confirmation",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Full Conversation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Company Summary": {
+      "main": [
+        [
+          {
+            "node": "Merge Company Summary and Conversation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Full Conversation": {
+      "main": [
+        [
+          {
+            "node": "Build Conversation Archive",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge Company Summary and Conversation",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Build Conversation Archive": {
+      "main": [
+        [
+          {
+            "node": "Send Conversation Archive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Normalize Gmail Trigger Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Gmail Trigger Context": {
+      "main": [
+        [
+          {
+            "node": "External Sender?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "External Sender?": {
+      "main": [
+        [
+          {
+            "node": "P1A Claim Inbound Event",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Extract Lead ID from Subject": {
+      "main": [
+        [
+          {
+            "node": "Lead ID in Subject?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead ID in Subject?": {
+      "main": [
+        [
+          {
+            "node": "Verify Lead by ID + Email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Find Email Thread Mapping",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Lead by ID + Email": {
+      "main": [
+        [
+          {
+            "node": "P1B Validate Subject Candidate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Verified?": {
+      "main": [
+        [
+          {
+            "node": "Resolve Verified Lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "P1B Identity Failure Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resolve Verified Lead": {
+      "main": [
+        [
+          {
+            "node": "P1B Resolved Candidate Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Resolved Lead": {
+      "main": [
+        [
+          {
+            "node": "P1B Validate Resolved Candidate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Email Thread State": {
+      "main": [
+        [
+          {
+            "node": "Merge Lead With Email State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Leads by Email": {
+      "main": [
+        [
+          {
+            "node": "Count Matching Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Full Gmail Message": {
+      "main": [
+        [
+          {
+            "node": "Normalize Full Email Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Full Email Content": {
+      "main": [
+        [
+          {
+            "node": "Extract Shared Email Contact Deterministic",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Shared Email Contact Deterministic": {
+      "main": [
+        [
+          {
+            "node": "Extract Shared Email Name Locally",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Shared Email Name Locally": {
+      "main": [
+        [
+          {
+            "node": "Validate Shared Email Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Shared Email Contact": {
+      "main": [
+        [
+          {
+            "node": "Extract Lead ID from Subject",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Count Matching Leads": {
+      "main": [
+        [
+          {
+            "node": "Route Email Match Count",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Email Match Count": {
+      "main": [
+        [
+          {
+            "node": "Merge Unresolved Email With Full Content",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Resolve Single Lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Controlled Email Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "P1A Controlled Routing Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Unresolved Email With Full Content": {
+      "main": [
+        [
+          {
+            "node": "Prepare Unresolved Email Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resolve Single Lead": {
+      "main": [
+        [
+          {
+            "node": "P1B Resolved Candidate Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Controlled Email Outcome": {
+      "main": [
+        [
+          {
+            "node": "Save Controlled Email Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Email Test Trigger": {
+      "main": [
+        [
+          {
+            "node": "Controlled Test Email Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Controlled Test Email Event": {
+      "main": [
+        [
+          {
+            "node": "Normalize Gmail Trigger Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Company Summary and Conversation": {
+      "main": [
+        [
+          {
+            "node": "Build Company Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Existing Analysis With Lead": {
+      "main": [
+        [
+          {
+            "node": "P2 Existing Write Context OK?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Lead With Email State": {
+      "main": [
+        [
+          {
+            "node": "Merge Existing Lead With Email Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Existing Lead With Email Content": {
+      "main": [
+        [
+          {
+            "node": "Prepare Email AI Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Existing Email Has Question?": {
+      "main": [
+        [
+          {
+            "node": "Merge Existing Email Reply Content",
+            "type": "main",
+            "index": 1
+          }
+        ],
+        [
+          {
+            "node": "Reply Existing Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Existing Email Reply Content": {
+      "main": [
+        [
+          {
+            "node": "Build Mixed Email Reply HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Email CRM Patch": {
+      "main": [
+        [
+          {
+            "node": "Build Private Contact CRM Patch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Private Contact CRM Patch": {
+      "main": [
+        [
+          {
+            "node": "Combine CRM Patches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Unresolved Email Context": {
+      "main": [
+        [
+          {
+            "node": "Merge Pending Email Context",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Load Pending Email Thread State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Pending Email Context": {
+      "main": [
+        [
+          {
+            "node": "Extract Unresolved Email Private Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Pending Email Thread State": {
+      "main": [
+        [
+          {
+            "node": "Merge Pending Email Context",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Extract Private Email Contact Data": {
+      "main": [
+        [
+          {
+            "node": "Build Existing Email Understanding Safe Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Existing Email Understanding": {
+      "main": [
+        [
+          {
+            "node": "Parse Existing Email Understanding",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze Existing Email Understanding": {
+      "main": [
+        [
+          {
+            "node": "Merge Existing Email Understanding",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Email Intent": {
+      "main": [
+        [
+          {
+            "node": "Merge Existing Email Analysis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Existing Email Analysis": {
+      "main": [
+        [
+          {
+            "node": "P2 Enforce Existing Identity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Email Understanding": {
+      "main": [
+        [
+          {
+            "node": "Sanitize Existing Email for Cloud",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Unresolved Email Private Data": {
+      "main": [
+        [
+          {
+            "node": "Merge Unresolved Analysis With Private Data",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Sanitize Unresolved Email for Cloud",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Unresolved Analysis With Private Data": {
+      "main": [
+        [
+          {
+            "node": "Unresolved Email Is Information?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Unresolved Email Intent": {
+      "main": [
+        [
+          {
+            "node": "Merge Unresolved Email Analysis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Unresolved Email Analysis": {
+      "main": [
+        [
+          {
+            "node": "Merge Unresolved Analysis With Private Data",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Build Unresolved Email Understanding Context": {
+      "main": [
+        [
+          {
+            "node": "Merge Unresolved Email Understanding",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Analyze Unresolved Email Understanding",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Unresolved Email Understanding": {
+      "main": [
+        [
+          {
+            "node": "Parse Unresolved Email Understanding",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze Unresolved Email Understanding": {
+      "main": [
+        [
+          {
+            "node": "Merge Unresolved Email Understanding",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Parse Email Knowledge Reply": {
+      "main": [
+        [
+          {
+            "node": "Merge Existing Email Reply Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Unresolved Email Understanding": {
+      "main": [
+        [
+          {
+            "node": "Merge Unresolved Email Analysis",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Build Company Email": {
+      "main": [
+        [
+          {
+            "node": "Send Company Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Finalize Existing Email Context": {
+      "main": [
+        [
+          {
+            "node": "Build Email CRM Patch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Existing Email State": {
+      "main": [
+        [
+          {
+            "node": "Save Existing Email State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Existing Email Missing Fields Block": {
+      "main": [
+        [
+          {
+            "node": "Existing Email Has Question?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Email AI Input": {
+      "main": [
+        [
+          {
+            "node": "Build Existing Email Understanding Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Existing Email Understanding Context": {
+      "main": [
+        [
+          {
+            "node": "Extract Private Email Contact Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Existing Email Understanding Safe Context": {
+      "main": [
+        [
+          {
+            "node": "Analyze Existing Email Understanding",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sanitize Existing Email for Cloud": {
+      "main": [
+        [
+          {
+            "node": "Classify Existing Email Intent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify Existing Email Intent": {
+      "main": [
+        [
+          {
+            "node": "Parse Email Intent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Mixed Email Reply HTML": {
+      "main": [
+        [
+          {
+            "node": "Reply Existing Email With Knowledge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combine CRM Patches": {
+      "main": [
+        [
+          {
+            "node": "CRM Patch Safe?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CRM Patch Safe?": {
+      "main": [
+        [
+          {
+            "node": "Prepare Dynamic CRM Update",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "P2 Patch No-Op Allowed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Dynamic CRM Update": {
+      "main": [
+        [
+          {
+            "node": "P2 CRM Write Allowed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pending Safety Clarification?": {
+      "main": [
+        [
+          {
+            "node": "Classify Safety Clarification Reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Pending Resolution Choice?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify Safety Clarification Reply": {
+      "main": [
+        [
+          {
+            "node": "Parse Safety Clarification Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Safety Clarification Reply": {
+      "main": [
+        [
+          {
+            "node": "Route Safety Clarification Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Safety Clarification Result": {
+      "main": [
+        [
+          {
+            "node": "Build Safe Breakdown Choice State",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Restore Pending Breakdown For Lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Safety Clarification State",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "P1A Controlled Routing Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Safe Breakdown Choice State": {
+      "main": [
+        [
+          {
+            "node": "Save Pending Breakdown State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Pending Breakdown State": {
+      "main": [
+        [
+          {
+            "node": "Build Breakdown Choice Reply",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "P2.3 Prepare Case Labels",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Breakdown Choice Reply": {
+      "main": [
+        [
+          {
+            "node": "Reply Breakdown Choice",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Restore Pending Breakdown For Lead": {
+      "main": [
+        [
+          {
+            "node": "P2 New Lead Allowed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build New Email Lead Candidate": {
+      "main": [
+        [
+          {
+            "node": "Prepare New Email Lead Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare New Email Lead Record": {
+      "main": [
+        [
+          {
+            "node": "Save New Email Lead to CRM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save New Email Lead to CRM": {
+      "main": [
+        [
+          {
+            "node": "Save Email Thread Mapping",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Email Thread Mapping": {
+      "main": [
+        [
+          {
+            "node": "Safety Escalation?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "P2 New Notification Context",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "P2.3 Prepare Case Labels",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Safety Escalation?": {
+      "main": [
+        [
+          {
+            "node": "Build Human-Only Reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Missing Fields Email Block",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Human-Only Reply": {
+      "main": [
+        [
+          {
+            "node": "Reply Human-Only Breakdown",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Missing Fields Email Block": {
+      "main": [
+        [
+          {
+            "node": "Send New Email Reply Lead Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Should Notify Company Now?": {
+      "main": [
+        [
+          {
+            "node": "P2 Claim Company Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Company Notification Needed?": {
+      "main": [
+        [
+          {
+            "node": "Build Company Lead Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Company Lead Notification": {
+      "main": [
+        [
+          {
+            "node": "Send Company Lead Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Company Lead Notification": {
+      "main": [
+        [
+          {
+            "node": "Mark Company Notified",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Safety Clarification State": {
+      "main": [
+        [
+          {
+            "node": "Save Safety Clarification State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Safety Clarification State": {
+      "main": [
+        [
+          {
+            "node": "Build Safety Clarification Reply",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "P2.3 Prepare Case Labels",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Safety Clarification Reply": {
+      "main": [
+        [
+          {
+            "node": "Reply Safety Clarification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pending Resolution Choice?": {
+      "main": [
+        [
+          {
+            "node": "Classify Pending Breakdown Choice",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Route Unresolved Email Case",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify Pending Breakdown Choice": {
+      "main": [
+        [
+          {
+            "node": "Parse Pending Breakdown Choice",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Pending Breakdown Choice": {
+      "main": [
+        [
+          {
+            "node": "Route Pending Breakdown Choice",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Pending Breakdown Choice": {
+      "main": [
+        [
+          {
+            "node": "Restore Pending Breakdown For Lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Self-Service Breakdown State",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Breakdown Choice Reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "P1A Controlled Routing Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Self-Service Breakdown State": {
+      "main": [
+        [
+          {
+            "node": "Save Self-Service Breakdown State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sanitize Unresolved Email for Cloud": {
+      "main": [
+        [
+          {
+            "node": "Classify Unresolved Email Intent",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Build Unresolved Email Understanding Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify Unresolved Email Intent": {
+      "main": [
+        [
+          {
+            "node": "Parse Unresolved Email Intent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Existing Email Understanding": {
+      "main": [
+        [
+          {
+            "node": "Validate Email Understanding",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Needs Email Knowledge Reply?": {
+      "main": [
+        [
+          {
+            "node": "Load Existing Email Company Knowledge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Existing Email Company Knowledge": {
+      "main": [
+        [
+          {
+            "node": "Build Existing Email Knowledge Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Existing Email Knowledge Context": {
+      "main": [
+        [
+          {
+            "node": "AI Email Knowledge Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Email Knowledge Reply": {
+      "main": [
+        [
+          {
+            "node": "Parse Email Knowledge Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unresolved Email Is Information?": {
+      "main": [
+        [
+          {
+            "node": "Get Unresolved Email Company Knowledge",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "P2 Unresolved New Case?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Unresolved Email Company Knowledge": {
+      "main": [
+        [
+          {
+            "node": "Build Unresolved Email Knowledge Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Unresolved Email Knowledge Context": {
+      "main": [
+        [
+          {
+            "node": "AI Unresolved Email Knowledge Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Unresolved Email Knowledge Reply": {
+      "main": [
+        [
+          {
+            "node": "Parse Unresolved Email Knowledge Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Unresolved Email Knowledge Reply": {
+      "main": [
+        [
+          {
+            "node": "Unresolved Info Requires Human?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unresolved Info Requires Human?": {
+      "main": [
+        [
+          {
+            "node": "Build Controlled Email Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Unresolved Info Reply HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Unresolved Info Reply HTML": {
+      "main": [
+        [
+          {
+            "node": "Reply Unresolved Info Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Unresolved Email Case": {
+      "main": [
+        [
+          {
+            "node": "P2 New Lead Allowed?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "P2 New Lead Allowed?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Breakdown Context",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Controlled Email Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Controlled Email Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify Breakdown Resolution": {
+      "main": [
+        [
+          {
+            "node": "Parse Breakdown Resolution",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Breakdown Resolution": {
+      "main": [
+        [
+          {
+            "node": "Route Breakdown Resolution",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Breakdown Resolution": {
+      "main": [
+        [
+          {
+            "node": "Assess Breakdown Safety",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Assess Breakdown Safety",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Assess Breakdown Safety",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "P1A Controlled Routing Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Assess Breakdown Safety": {
+      "main": [
+        [
+          {
+            "node": "Parse Breakdown Safety",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Breakdown Safety": {
+      "main": [
+        [
+          {
+            "node": "P2.1 Read Durable Case Safety",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Breakdown Safety": {
+      "main": [
+        [
+          {
+            "node": "Route Safe Breakdown Preference",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Human-Only Breakdown",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Human Service Despite Unclear Safety?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "P1A Controlled Routing Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Safe Breakdown Preference": {
+      "main": [
+        [
+          {
+            "node": "Build Self-Service Breakdown State",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Pending Breakdown State",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "P2 New Lead Allowed?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "P1A Controlled Routing Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Pending Breakdown State": {
+      "main": [
+        [
+          {
+            "node": "Save Pending Breakdown State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Human-Only Breakdown": {
+      "main": [
+        [
+          {
+            "node": "Route Human-Only Breakdown Origin",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Human Service Despite Unclear Safety?": {
+      "main": [
+        [
+          {
+            "node": "P2 New Lead Allowed?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Safety Clarification State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Unresolved Email Understanding": {
+      "main": [
+        [
+          {
+            "node": "Validate Unresolved Email Understanding",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Existing Email Case Relation ": {
+      "main": [
+        [
+          {
+            "node": "P2.2 Check Existing Ownership",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare New Case From Existing Thread",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "P1A Controlled Routing Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "P1A Controlled Routing Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare New Case From Existing Thread": {
+      "main": [
+        [
+          {
+            "node": "Extract Unresolved Email Private Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Email Thread Mapping": {
+      "main": [
+        [
+          {
+            "node": "P1B Validate Thread Mapping",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid Email Thread Mapping?": {
+      "main": [
+        [
+          {
+            "node": "Resolve Lead From Thread Mapping",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "P1B Mapping Unresolved OK?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resolve Lead From Thread Mapping": {
+      "main": [
+        [
+          {
+            "node": "P1B Resolved Candidate Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Existing Email Is Breakdown?": {
+      "main": [
+        [
+          {
+            "node": "Prepare Breakdown Context",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Merge Existing Analysis With Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Breakdown Context": {
+      "main": [
+        [
+          {
+            "node": "Classify Breakdown Resolution",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Human-Only Breakdown Origin": {
+      "main": [
+        [
+          {
+            "node": "P2 New Lead Allowed?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Existing Human-Only Breakdown",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "P1A Controlled Routing Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "P1A Controlled Routing Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Existing Human-Only Breakdown": {
+      "main": [
+        [
+          {
+            "node": "Build Existing Breakdown State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Existing Breakdown State": {
+      "main": [
+        [
+          {
+            "node": "Save Existing Email State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Existing Email State": {
+      "main": [
+        [
+          {
+            "node": "Existing State Safety Escalation?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "P2 Existing Notification Context",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "P2.3 Prepare Case Labels",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Existing State Safety Escalation?": {
+      "main": [
+        [
+          {
+            "node": "Build Existing Human-Only Reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "P2 Restore Existing Reply Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Existing Human-Only Reply": {
+      "main": [
+        [
+          {
+            "node": "Reply Human-Only Breakdown",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P1A Claim Inbound Event": {
+      "main": [
+        [
+          {
+            "node": "P1A Inbound Event Claimed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P1A Inbound Event Claimed?": {
+      "main": [
+        [
+          {
+            "node": "P1A Restore Claimed Email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "P1A Duplicate Event Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P1A Restore Claimed Email": {
+      "main": [
+        [
+          {
+            "node": "P1A Manual Email Fixture?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P1A Manual Email Fixture?": {
+      "main": [
+        [
+          {
+            "node": "Normalize Full Email Content",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fetch Full Gmail Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P1A Controlled Routing Outcome": {
+      "main": [
+        [
+          {
+            "node": "Build Controlled Email Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P1A Normalize Form Service": {
+      "main": [
+        [
+          {
+            "node": "Validate Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P1B Validate Subject Candidate": {
+      "main": [
+        [
+          {
+            "node": "Lead Verified?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P1B Resolved Candidate Request": {
+      "main": [
+        [
+          {
+            "node": "Get Resolved Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P1B Validate Resolved Candidate": {
+      "main": [
+        [
+          {
+            "node": "P1B Resolved Candidate OK?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P1B Resolved Candidate OK?": {
+      "main": [
+        [
+          {
+            "node": "Load Email Thread State",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "P1B Identity Failure Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P1B Validate Thread Mapping": {
+      "main": [
+        [
+          {
+            "node": "Valid Email Thread Mapping?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P1B Mapping Unresolved OK?": {
+      "main": [
+        [
+          {
+            "node": "Prepare Unresolved Email Context",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "P1B Identity Failure Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P1B Identity Failure Outcome": {
+      "main": [
+        [
+          {
+            "node": "Build Controlled Email Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P2 Enforce Existing Identity": {
+      "main": [
+        [
+          {
+            "node": "Route Existing Email Case Relation ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P2 Controlled Outcome": {
+      "main": [
+        [
+          {
+            "node": "Build Controlled Email Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P2 Unresolved New Case?": {
+      "main": [
+        [
+          {
+            "node": "Pending Safety Clarification?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "P2 Controlled Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P2 New Lead Allowed?": {
+      "main": [
+        [
+          {
+            "node": "Build New Email Lead Candidate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "P2 Controlled Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P2 Existing Write Context OK?": {
+      "main": [
+        [
+          {
+            "node": "Finalize Existing Email Context",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "P2 Controlled Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P2 Patch No-Op Allowed?": {
+      "main": [
+        [
+          {
+            "node": "Record CRM Patch No-Op",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "P2 Controlled Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P2 CRM Write Allowed?": {
+      "main": [
+        [
+          {
+            "node": "P2 CRM Write Payload",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "P2 Controlled Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P2 CRM Write Payload": {
+      "main": [
+        [
+          {
+            "node": "Apply Email CRM Patch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apply Email CRM Patch": {
+      "main": [
+        [
+          {
+            "node": "P2 Existing Patch Committed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record CRM Patch No-Op": {
+      "main": [
+        [
+          {
+            "node": "P2 Existing Patch Committed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P2 Existing Patch Committed": {
+      "main": [
+        [
+          {
+            "node": "Build Existing Email State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P2 Route Existing Safety": {
+      "main": [
+        [
+          {
+            "node": "P2 Existing Safety Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P2 Existing Safety Action": {
+      "main": [
+        [
+          {
+            "node": "Route Breakdown Safety",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Existing Human-Only Breakdown",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Merge Existing Analysis With Lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Safety Clarification State",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Pending Breakdown State",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Self-Service Breakdown State",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "P2 Controlled Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P2 Restore Existing Reply Context": {
+      "main": [
+        [
+          {
+            "node": "Build Existing Email Missing Fields Block",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Needs Email Knowledge Reply?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P2 Existing Notification Context": {
+      "main": [
+        [
+          {
+            "node": "Should Notify Company Now?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P2 New Notification Context": {
+      "main": [
+        [
+          {
+            "node": "Should Notify Company Now?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P2 Claim Company Notification": {
+      "main": [
+        [
+          {
+            "node": "Company Notification Needed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P2.1 Read Durable Case Safety": {
+      "main": [
+        [
+          {
+            "node": "P2 Route Existing Safety",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P2.2 Check Existing Ownership": {
+      "main": [
+        [
+          {
+            "node": "P2.2 Existing Ownership OK?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P2.2 Existing Ownership OK?": {
+      "main": [
+        [
+          {
+            "node": "Existing Email Is Breakdown?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "P2.2 Ownership Handoff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P2.3 Prepare Case Labels": {
+      "main": [
+        [
+          {
+            "node": "P2.3 List Gmail Labels",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P2.3 Prepare Review Label": {
+      "main": [
+        [
+          {
+            "node": "P2.3 List Gmail Labels",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P2.3 Prepare Info Label": {
+      "main": [
+        [
+          {
+            "node": "P2.3 List Gmail Labels",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P2.3 List Gmail Labels": {
+      "main": [
+        [
+          {
+            "node": "P2.3 Resolve Gmail Labels",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P2.3 Resolve Gmail Labels": {
+      "main": [
+        [
+          {
+            "node": "P2.3 Label Exists?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P2.3 Label Exists?": {
+      "main": [
+        [
+          {
+            "node": "P2.3 Apply Gmail Label",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "P2.3 Create Gmail Label",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P2.3 Create Gmail Label": {
+      "main": [
+        [
+          {
+            "node": "P2.3 Validate Created Label",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P2.3 Validate Created Label": {
+      "main": [
+        [
+          {
+            "node": "P2.3 Apply Gmail Label",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Self-Service Breakdown State": {
+      "main": [
+        [
+          {
+            "node": "P2.3 Prepare Case Labels",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Controlled Email Outcome": {
+      "main": [
+        [
+          {
+            "node": "P2.3 Prepare Review Label",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P2.2 Ownership Handoff": {
+      "main": [
+        [
+          {
+            "node": "P2.3 Prepare Review Label",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply Unresolved Info Email": {
+      "main": [
+        [
+          {
+            "node": "P2.3 Prepare Info Label",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare R06 Input": {
+      "main": [
+        [
+          {
+            "node": "HVAC DEV - R06 Qualification",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
